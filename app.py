@@ -31,6 +31,9 @@ app = Flask(__name__, template_folder=BASE_DIR, static_folder=None)
 
 PUBLIC_FILES = {"style.css", "hero.css", "home.css", "home-demo.css", "home-demo.js", "network.js", "globe.js",
                 "favicon.png", "mark.png", "og-banner.png", "hero-1.gif", "hero-2.gif"}
+# Institute logos shown under "Our Team's Background" on the home page.
+PUBLIC_FILES |= {"institutes/%s.png" % n for n in (
+    "iitd", "iitm", "iitr", "iitbhu", "nlud", "iimc-cal", "iima", "du", "tiss", "jnu", "iimc-mc")}
 
 
 @app.route("/static/<path:filename>", endpoint="static")

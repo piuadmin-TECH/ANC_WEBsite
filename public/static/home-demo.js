@@ -36,15 +36,22 @@ drawMap(document.getElementById("map-main"));
 // Only institutes are shown: no person names, photos or bios.
 // To add an institute, add an entry to INSTITUTES. Set logo to an image path (e.g. "institutes/iit-kanpur.png") when available.
 const INSTITUTES = [
-  { name: "Institute name 1", logo: "" }, { name: "Institute name 2", logo: "" },
-  { name: "Institute name 3", logo: "" }, { name: "Institute name 4", logo: "" },
-  { name: "Institute name 5", logo: "" }, { name: "Institute name 6", logo: "" },
-  { name: "Institute name 7", logo: "" }, { name: "Institute name 8", logo: "" }
+  { name: "IIT Delhi", short: "IITD", logo: "/static/institutes/iitd.png" },
+  { name: "IIT Madras", short: "IITM", logo: "/static/institutes/iitm.png" },
+  { name: "IIT Roorkee", short: "IITR", logo: "/static/institutes/iitr.png" },
+  { name: "IIT (BHU) Varanasi", short: "BHU", logo: "/static/institutes/iitbhu.png" },
+  { name: "National Law University Delhi", short: "NLU", logo: "/static/institutes/nlud.png" },
+  { name: "IIM Calcutta", short: "IIMC", logo: "/static/institutes/iimc-cal.png" },
+  { name: "IIM Ahmedabad", short: "IIMA", logo: "/static/institutes/iima.png" },
+  { name: "University of Delhi", short: "DU", logo: "/static/institutes/du.png" },
+  { name: "Tata Institute of Social Sciences", short: "TISS", logo: "/static/institutes/tiss.png" },
+  { name: "Jawaharlal Nehru University", short: "JNU", logo: "/static/institutes/jnu.png" },
+  { name: "Indian Institute of Mass Communication", short: "IIMC", logo: "/static/institutes/iimc-mc.png" }
 ];
 const teamEl = document.getElementById("team-slider");
 if (teamEl) {
   teamEl.innerHTML = INSTITUTES.map(m => {
-    const mark = m.logo ? '<img src="' + m.logo + '" alt="' + m.name + ' logo">' : '<span class="logo-ph" aria-hidden="true">LOGO</span>';
+    const mark = m.logo ? '<img src="' + m.logo + '" alt="' + m.name + ' logo">' : '<span class="logo-ph" aria-hidden="true">' + (m.short || "LOGO") + '</span>';
     return '<article class="inst-card"><div class="inst-logo">' + mark + '</div><p class="inst-name">' + m.name + "</p></article>";
   }).join("");
   let teamHold = 0;
