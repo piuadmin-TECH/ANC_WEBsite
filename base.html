@@ -37,7 +37,7 @@
       <nav class="nav-links">
         <a href="{{ url_for('home') }}" class="{{ 'active' if page == 'home' }}">{{ t('nav.home') }}</a>
         <a href="{{ url_for('about') }}" class="{{ 'active' if page == 'about' }}">{{ t('nav.about') }}</a>
-        <a href="{{ url_for('home') }}#services">{{ t('nav.services') }}</a>
+        <a href="{{ url_for('services') }}" class="{{ 'active' if page == 'services' }}">{{ t('nav.services') }}</a>
         <a href="{{ url_for('careers') }}" class="{{ 'active' if page == 'careers' }}">{{ t('nav.careers') }}</a>
         <a class="btn" href="{{ url_for('contact') }}">{{ t('nav.contact') }}</a>
       </nav>
