@@ -116,3 +116,17 @@ parallax();
   v[1].pause();
   show(0);
 })();
+
+// ---------- intelligence console: auto-advancing tabs ----------
+(function(){
+  var box=document.querySelector('.rd-box'); if(!box) return;
+  var tabs=[].slice.call(box.querySelectorAll('[role=tab]')), ps=[].slice.call(box.querySelectorAll('.rd-p')), i=0, t=null;
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function set(n){i=n;tabs.forEach(function(b,k){b.setAttribute('aria-selected',k===n?'true':'false')});ps.forEach(function(p,k){p.classList.toggle('on',k===n)});}
+  function start(){if(still||t) return; t=setInterval(function(){set((i+1)%tabs.length)},4200);}
+  function stop(){clearInterval(t);t=null;}
+  tabs.forEach(function(b,k){b.addEventListener('click',function(){stop();set(k);start();});});
+  box.addEventListener('mouseenter',function(){stop();box.classList.add('paused');});
+  box.addEventListener('mouseleave',function(){box.classList.remove('paused');set(i);start();});
+  new IntersectionObserver(function(en){en.forEach(function(x){x.isIntersecting?start():stop();});},{threshold:.3}).observe(box);
+})();
