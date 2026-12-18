@@ -1,0 +1,157 @@
+/* AlphaNode Consultancy LLP
+   White & Gold palette.
+   All colours are set in the two blocks below. */
+:root {
+  --bg: #fbf8f1; --bg-rgb: 251, 248, 241;
+  --panel: #fffdf8; --panel-2: #fffdf8;
+  --line: #e2d6bb; --line-2: #d4c39c;
+  --text: #262b33; --muted: #5f6672; --head: #262b33;
+  --accent: #d4a84b; --accent-ink: #262b33; --accent-rgb: 212, 168, 75;
+  --hi: #9a7020; --hi-2: #d4a84b; --net: 212, 168, 75;
+  --ghost: #d4c39c; --ghost-ink: #262b33;
+  --input: #fffdf8; --foot: #2e3440;
+  --ok-bg: #e8f5ec; --ok-ink: #17603a; --err-bg: #fdecec; --err-ink: #8a1f1f;
+  --radius: 16px; --max: 1160px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: "Inter", system-ui, sans-serif; color: var(--text); background: var(--bg); line-height: 1.65; font-size: 17px; transition: background .3s, color .3s; }
+h1, h2, h3 { font-family: "Sora", sans-serif; line-height: 1.12; margin: 0 0 .8rem; color: var(--head); }
+h2 { font-size: clamp(1.8rem, 3.4vw, 2.4rem); }
+a { color: var(--hi); }
+.container { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+.eyebrow { color: var(--hi); text-transform: uppercase; letter-spacing: .16em; font-size: .76rem; font-weight: 600; margin: 0 0 .7rem; }
+.muted { color: var(--muted); }
+.small { font-size: .88rem; }
+
+/* Buttons */
+.btn { display: inline-block; background: var(--accent); color: var(--accent-ink); padding: .85rem 1.6rem; border-radius: 999px; font-weight: 600; text-decoration: none; border: 1px solid var(--accent); box-shadow: 0 0 22px rgba(var(--accent-rgb), .35); cursor: pointer; font-size: 1rem; font-family: inherit; transition: transform .15s, box-shadow .15s; }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 0 32px rgba(var(--accent-rgb), .55); }
+.btn-ghost { background: transparent; border-color: var(--ghost); color: var(--ghost-ink); box-shadow: none; }
+.btn-ghost:hover { border-color: var(--hi); box-shadow: none; }
+
+/* Header (deeper beige) */
+.site-header { background: #fffdf8; position: sticky; top: 0; z-index: 20; border-bottom: 2px solid #d4a84b; }
+.nav { display: flex; align-items: center; gap: 1.2rem; height: 84px; }
+.brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; margin-right: auto; }
+.brand img { height: 54px; width: auto; }
+/* Wordmark as in the logo: ALPHA in royal blue, NODE in black, and
+   "CONSULTANCY LLP" spread letter by letter to exactly the width of ALPHANODE */
+.brand-text { display: inline-grid; grid-template-columns: auto auto; line-height: 1; }
+.brand-text b { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 1.35rem; color: #12408f; letter-spacing: .02em; }
+.brand-text b.k { color: #12408f; margin-right: -.02em; }
+.brand-text small { grid-column: 1 / -1; display: flex; justify-content: space-between; font-size: .6rem; font-weight: 600; color: #262b33; margin-top: 5px; }
+.brand-text small i { font-style: normal; }
+.brand-text small i.gap { width: .35em; }
+/* One right-aligned cluster: compact text links, then Contact us */
+.nav-links { display: flex; align-items: center; gap: .85rem; margin-left: auto; order: 1; }
+.nav-links a:not(.btn) { color: #262b33; text-decoration: none; font-weight: 500; padding: .2rem .15rem; }
+.nav-links a:not(.btn):hover, .nav-links a.active { color: #9a7020; }
+.nav-links .btn { margin-left: .35rem; flex: none; }
+.nav-toggle, .nav-burger { display: none; }
+
+/* Hero */
+.hero { position: relative; min-height: 620px; display: flex; align-items: center; overflow: hidden; border-bottom: 1px solid var(--line); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 20% 50%, rgba(var(--bg-rgb), .95) 20%, rgba(var(--bg-rgb), .3) 70%); pointer-events: none; }
+.hero .container { position: relative; z-index: 2; }
+.tag { display: inline-block; border: 1px solid rgba(var(--net), .45); color: var(--hi); padding: .35rem .9rem; border-radius: 999px; font-size: .8rem; margin-bottom: 1.3rem; background: rgba(var(--net), .08); }
+.hero h1 { font-size: clamp(2.3rem, 5.2vw, 3.7rem); max-width: 780px; }
+.grad { background: linear-gradient(90deg, var(--hi), var(--hi-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p { font-size: 1.15rem; max-width: 560px; color: var(--muted); }
+.actions { display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; }
+.page-hero { min-height: 340px; padding-bottom: 64px; }
+
+/* Sections */
+.section { padding: 100px 0; }
+.section.tight { padding-top: 0; }
+.cards .card h3 { min-height: 2.5em; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+.card { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); border-radius: var(--radius); padding: 2.2rem; position: relative; overflow: hidden; transition: transform .25s, border-color .25s; }
+.card:hover { border-color: rgba(var(--accent-rgb), .6); transform: translateY(-4px); }
+.card::before { content: ""; position: absolute; top: -60px; right: -60px; width: 160px; height: 160px; background: radial-gradient(circle, rgba(var(--accent-rgb), .25), transparent 70%); }
+.card .num { font-family: "Sora"; font-size: .9rem; color: var(--hi); margin-bottom: 1rem; }
+.card p { color: var(--muted); margin: 0; }
+.strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: 2.5rem; }
+.strip div { background: var(--panel); padding: 1.8rem; }
+.strip b { font-family: "Sora", sans-serif; color: var(--head); display: block; margin-bottom: .3rem; }
+.strip span { color: var(--muted); font-size: .95rem; }
+.cta { text-align: center; background: radial-gradient(ellipse at center, rgba(var(--accent-rgb), .16), transparent 70%); border-top: 1px solid var(--line); }
+.cta p { color: var(--muted); margin-bottom: 1.8rem; }
+.two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; align-items: start; }
+.lead-text { font-size: 1.1rem; color: var(--muted); }
+
+/* Reveal-on-scroll animation */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* Legal / text pages */
+.page { padding: 80px 0 100px; }
+.prose { max-width: 800px; }
+.prose h1 { font-size: clamp(2rem, 4vw, 2.8rem); }
+.prose h2 { font-size: 1.35rem; margin-top: 2.4rem; }
+.prose p, .prose li { color: var(--text); }
+.prose li { margin-bottom: .45rem; }
+.prose strong { color: var(--head); }
+
+/* Contact */
+.contact-list { margin: 2rem 0 0; }
+.contact-list dt { font-family: "Sora", sans-serif; color: var(--head); margin-top: 1.3rem; font-size: .95rem; }
+.contact-list dd { margin: .2rem 0 0; color: var(--muted); }
+.form { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); border-radius: var(--radius); padding: 2.2rem; }
+.form label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 1.2rem; color: var(--head); }
+.form input, .form textarea { display: block; width: 100%; margin-top: .45rem; padding: .8rem 1rem; background: var(--input); border: 1px solid var(--line-2); border-radius: 10px; color: var(--text); font: inherit; font-size: 16px; }
+.form input:focus, .form textarea:focus { outline: none; border-color: var(--hi); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), .2); }
+.hp { position: absolute; left: -9999px; }
+
+/* Flash messages */
+.flashes { padding-top: 24px; }
+.flash { padding: .9rem 1.2rem; border-radius: 10px; margin-bottom: .5rem; }
+.flash-success { background: var(--ok-bg); color: var(--ok-ink); }
+.flash-error { background: var(--err-bg); color: var(--err-ink); }
+
+/* Footer */
+.site-footer { color: rgba(255, 255, 255, .7); padding: 64px 0 0; font-size: .95rem; background: var(--foot); }
+.site-footer a { color: rgba(255, 255, 255, .7); text-decoration: none; }
+.site-footer a:hover { color: #fff; }
+.site-footer h4 { font-family: "Sora", sans-serif; color: #fff; margin: 0 0 .8rem; font-size: 1rem; }
+.footer-grid { display: grid; grid-template-columns: 1.6fr 1.4fr 1fr 1fr; gap: 2rem; }
+.footer-brand { font-family: "Montserrat"; font-weight: 800; font-size: 1.3rem; color: #fff; margin-bottom: .5rem; }
+.footer-brand span { color: #d4a84b; }
+.footer-bottom { border-top: 1px solid rgba(255, 255, 255, .1); margin-top: 48px; padding: 22px 0; font-size: .85rem; }
+
+/* Mobile */
+@media (max-width: 900px) {
+  .cards, .two-col { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .section { padding: 70px 0; }
+  .hero { min-height: 540px; }
+  .page-hero { min-height: 280px; }
+  .footer-bottom { margin-left: 28px; margin-right: 28px; }
+  .nav-burger { order: 3; display: block; width: 30px; height: 22px; position: relative; cursor: pointer; }
+  .nav-burger span, .nav-burger span::before, .nav-burger span::after { content: ""; position: absolute; left: 0; width: 100%; height: 2px; background: #111; }
+  .nav-burger span { top: 10px; }
+  .nav-burger span::before { top: -8px; }
+  .nav-burger span::after { top: 8px; }
+  .nav-links { display: none; position: absolute; top: 84px; left: 0; right: 0; background: #dccba4; flex-direction: column; align-items: flex-start; padding: 1rem 28px 1.6rem; gap: 1.1rem; box-shadow: 0 10px 20px rgba(0, 0, 0, .15); }
+  .nav-toggle:checked ~ .nav-links { display: flex; }
+}
+@media (max-width: 560px) {
+  .strip, .footer-grid { grid-template-columns: minmax(0, 1fr); }
+  .brand img { height: 44px; }
+  .brand-text b { font-size: 1.12rem; }
+  .brand-text small { font-size: .52rem; }
+  .nav { gap: .9rem; }
+}
+@media (max-width: 420px) {
+  .brand img { height: 36px; }
+  .brand-text b { font-size: .92rem; }
+  .brand-text small { font-size: .42rem; }
+  .nav { gap: .6rem; }
+  .container.nav { padding: 0 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
