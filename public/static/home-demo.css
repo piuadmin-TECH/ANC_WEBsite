@@ -131,3 +131,4 @@
 /* Hero: play each clip to its end (face, then that person's hand voting), then fade to the other */
 .dz .hero-bg.seq .sc{animation:none;transition:opacity .7s ease}
 .dz .hero-bg.seq .sc.on{opacity:1}
+@media (min-width:900px){.dz .home-cta h2,.dz .home-cta p{max-width:none;white-space:nowrap}}
