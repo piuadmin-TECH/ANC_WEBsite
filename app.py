@@ -100,6 +100,11 @@ def about():
     return render_template("about.html")
 
 
+@app.route("/services")
+def services():
+    return render_template("services.html")
+
+
 @app.route("/careers")
 def careers():
     return render_template("careers.html")
@@ -167,7 +172,7 @@ def robots_txt():
 def sitemap_xml():
     """Lists the public pages for search engines. Built from the site's own address, so it works on any domain."""
     base = request.url_root.rstrip("/")
-    paths = ["/", "/about", "/careers", "/contact",
+    paths = ["/", "/about", "/services", "/careers", "/contact",
              "/privacy-policy", "/terms", "/data-deletion"]
     items = "".join("  <url><loc>%s%s</loc></url>\n" % (base, p) for p in paths)
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
