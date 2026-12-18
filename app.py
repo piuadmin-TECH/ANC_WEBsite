@@ -30,7 +30,8 @@ STATIC_DIR = os.path.join(BASE_DIR, "public", "static")
 app = Flask(__name__, template_folder=BASE_DIR, static_folder=None)
 
 PUBLIC_FILES = {"style.css", "hero.css", "home.css", "home-demo.css", "home-demo.js", "network.js", "globe.js",
-                "favicon.png", "mark.png", "og-banner.png", "hero-1.gif", "hero-2.gif"}
+                "favicon.png", "mark.png", "og-banner.png",
+                "hero-1.mp4", "hero-2.mp4", "hero-1.webm", "hero-2.webm", "hero-1.jpg", "hero-2.jpg"}
 # Institute logos shown under "Our Team's Background" on the home page.
 PUBLIC_FILES |= {"institutes/%s.png" % n for n in (
     "iitd", "iitm", "iitr", "iitbhu", "nlud", "iimc-cal", "iima", "du", "tiss", "jnu", "iimc-mc")}
@@ -65,7 +66,7 @@ SITE = {
     "careers_email": "hr@alphanc.in",
     "grievance_officer": "Ishaan Mattoo",
     "grievance_email": "ishaan.mattoo@alphanc.in",                  # data deletion + complaints
-    "policy_effective_date": "2 December 2026",
+    "policy_effective_date": "18 December 2026",
     "domain": "alphanc.in",
 }
 
