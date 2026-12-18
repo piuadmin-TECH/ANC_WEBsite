@@ -117,3 +117,14 @@
 /* Orbit pills removed: Home / About / Services / Careers sit in the site header next to Contact. */
 @media(max-width:1000px){.dz .slider>.file{flex-basis:calc((100% - 1.2rem) / 2)}}
 @media(max-width:640px){.dz .slider>.file{flex-basis:100%}}
+
+/* Institute logos: gold-ringed badges with the name below */
+.dz .team .logo-ph{font-size:1.15rem;color:var(--gold)}
+.dz .team .inst-name{line-height:1.35;text-wrap:balance;padding:0 6px}
+.dz .team .inst-logo{border:3px solid var(--gold);box-shadow:0 0 0 6px #fdf8ee,0 0 0 7px rgba(201,162,74,.35),0 10px 24px rgba(0,0,0,.06)}
+.dz .team .inst-logo img{padding:24px}
+.dz .team .inst-logo img[src$="tiss.png"],.dz .team .inst-logo img[src$="nlud.png"]{padding:30px}
+.dz .team .inst-logo img[src$="jnu.png"]{padding:36px 40px 44px}
+
+/* Closing call-to-action: keep heading and line centred */
+.dz .home-cta h2,.dz .home-cta p{margin-left:auto;margin-right:auto;text-wrap:balance}
