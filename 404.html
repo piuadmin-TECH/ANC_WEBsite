@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ t('404.title') }} | {{ site.name }}{% endblock %}
+{% block content %}
+<section class="hero page-hero">
+  <canvas class="net" aria-hidden="true"></canvas>
+  <div class="container">
+    <h1>{{ t('404.h1a') }} <span class="grad">{{ t('404.h1b') }}</span></h1>
+    <p>{{ t('404.p') }}</p>
+    <div class="actions"><a class="btn" href="{{ url_for('home') }}">{{ t('404.btn') }}</a></div>
+  </div>
+</section>
+{% endblock %}

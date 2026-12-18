@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Data Deletion Instructions | {{ site.name }}{% endblock %}
+{% block content %}
+<section class="page">
+  <div class="container prose">
+    <p class="eyebrow">Legal</p>
+    <h1>Data Deletion Instructions</h1>
+    <p>If you have used any {{ site.name }} application connected to Facebook or Instagram, you can ask us to delete all the data we hold about you.</p>
+
+    <h2>Option 1: Email us</h2>
+    <ol>
+      <li>Send an email to <a href="mailto:{{ site.grievance_email }}?subject=Data%20Deletion%20Request">{{ site.grievance_email }}</a> with the subject "Data Deletion Request".</li>
+      <li>Include your full name and the email address or Facebook profile linked to your account.</li>
+      <li>We will acknowledge your request within 48 hours, delete your data within 30 days and send you a confirmation.</li>
+    </ol>
+
+    <h2>Option 2: Remove the app in Facebook</h2>
+    <ol>
+      <li>Open Facebook and go to <em>Settings &amp; privacy → Settings</em>.</li>
+      <li>Select <em>Apps and websites</em>.</li>
+      <li>Find our app and select <em>Remove</em>. This stops any further data sharing with us. If you also want data we already hold deleted, email us as in Option 1.</li>
+    </ol>
+
+    <p>For more information, read our <a href="{{ url_for('privacy') }}">Privacy Policy</a>.</p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Privacy Policy | {{ site.name }}{% endblock %}
+{% block content %}
+<section class="page">
+  <div class="container prose">
+    <p class="eyebrow">Legal</p>
+    <h1>Privacy Policy</h1>
+    <p class="muted">Effective date: {{ site.policy_effective_date }}</p>
+
+    <p>This Privacy Policy explains how {{ site.legal_name }} ("AlphaNode", "we", "us") collects, uses, shares and protects personal data through our website <strong>{{ site.domain }}</strong> and any application we operate that connects to Meta Platforms (Facebook and Instagram) ("our App"). We process personal data in line with India's Digital Personal Data Protection Act, 2023 ("DPDP Act") and the Meta Platform Terms.</p>
+
+    <h2>1. Data we collect</h2>
+    <ul>
+      <li><strong>Information you give us:</strong> your name, email address and message when you contact us or send an enquiry through our website.</li>
+      <li><strong>Data from Meta Platforms:</strong> when you log in with or authorise our App through Facebook, we receive only the data covered by the permissions you approve. This may include your name, Facebook user ID and email address. We do not request any other Meta permissions unless this policy is updated first.</li>
+      <li><strong>Public information:</strong> we use publicly available information, such as public election and census figures and publicly available political advertising records. This information does not identify private individuals.</li>
+      <li><strong>Technical data:</strong> basic server logs (IP address, browser type and pages visited), used to keep the website secure and working.</li>
+    </ul>
+
+    <h2>2. Why we use the data</h2>
+    <ul>
+      <li>To respond to your enquiries.</li>
+      <li>To verify and operate our App and its Meta integration.</li>
+      <li>To run, secure and improve our website.</li>
+      <li>To meet our legal obligations.</li>
+    </ul>
+    <p>We do <strong>not</strong> sell personal data. We do not use data obtained from Meta Platforms for any purpose other than those described here and permitted by Meta's Platform Terms. We do not use Meta data to train AI models.</p>
+
+    <h2>3. Sharing</h2>
+    <p>We share personal data only with service providers who help us run our website and App, under confidentiality obligations, or where the law requires it. Our current service providers are: <strong>Render (website hosting)</strong> and <strong>Google Workspace (email)</strong>.</p>
+
+    <h2>4. Retention</h2>
+    <p>We keep personal data only for as long as we need it for the purposes above, or as long as the law requires. Enquiry data is kept for <strong>12 months</strong>. Data obtained from Meta Platforms is deleted when you disconnect the App, when you ask us to delete it, or when Meta requires it.</p>
+
+    <h2>5. Security</h2>
+    <p>We use reasonable technical and organisational safeguards, including encrypted (HTTPS) connections, access controls and secure storage, to protect personal data.</p>
+
+    <h2 id="deletion">6. How to delete your data</h2>
+    <p>You can ask us at any time to delete the personal data we hold about you, including any data received through Facebook or Instagram:</p>
+    <ol>
+      <li>Email <a href="mailto:{{ site.grievance_email }}?subject=Data%20Deletion%20Request">{{ site.grievance_email }}</a> with the subject line "Data Deletion Request".</li>
+      <li>Include your name and the email address or Facebook profile linked to your data.</li>
+      <li>We will acknowledge your request within 48 hours and complete the deletion within 30 days. We will confirm to you when it is done.</li>
+    </ol>
+    <p>You can also remove our App's access at any time in Facebook under <em>Settings &amp; privacy → Settings → Apps and websites</em>. See our <a href="{{ url_for('data_deletion') }}">Data Deletion Instructions</a> for details.</p>
+
+    <h2>7. Your rights</h2>
+    <p>Under the DPDP Act, 2023, you may ask to access your personal data, correct or update it, and have it erased. You may withdraw your consent at any time, and you may nominate another person to exercise these rights for you. To do so, contact us using the details below.</p>
+
+    <h2>8. Children</h2>
+    <p>Our services are not directed at people under 18, and we do not knowingly collect their personal data.</p>
+
+    <h2>9. Changes to this policy</h2>
+    <p>We may update this policy from time to time. The effective date at the top shows when it was last changed.</p>
+
+    <h2>10. Grievance Officer and complaints</h2>
+    <p>If you have a concern about how we handle your personal data, contact our Grievance Officer. We will acknowledge your complaint within 48 hours and aim to resolve it within 30 days.</p>
+    <p>{{ site.legal_name }}<br>
+       Grievance Officer: Ishaan Mattoo (<a href="mailto:{{ site.grievance_email }}">{{ site.grievance_email }}</a>)<br>
+       {% for line in site.address_lines %}{{ line }}<br>{% endfor %}
+       General enquiries: <a href="mailto:{{ site.email }}">{{ site.email }}</a><br>
+       Phone: {{ site.phone }}</p>
+    <p>If you are not satisfied with our response, you may complain to the Data Protection Board of India.</p>
+  </div>
+</section>
+{% endblock %}
