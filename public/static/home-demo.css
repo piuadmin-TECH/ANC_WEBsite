@@ -128,3 +128,6 @@
 
 /* Closing call-to-action: keep heading and line centred */
 .dz .home-cta h2,.dz .home-cta p{margin-left:auto;margin-right:auto;text-wrap:balance}
+/* Hero: play each clip to its end (face, then that person's hand voting), then fade to the other */
+.dz .hero-bg.seq .sc{animation:none;transition:opacity .7s ease}
+.dz .hero-bg.seq .sc.on{opacity:1}
