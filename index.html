@@ -33,10 +33,10 @@
     <p class="eyebrow reveal">What we do</p>
     <h2 class="reveal">Our services</h2>
     <ol class="list3 svc-names reveal">
-      <li><span>01</span><h3><a href="{{ url_for('services') }}#strategy">Political Strategy &amp; Survey</a></h3></li>
+      <li><span>01</span><h3><a href="{{ url_for('services') }}#strategy">Political Strategy</a></h3></li>
       <li><span>02</span><h3><a href="{{ url_for('services') }}#campaign">Campaign Strategy &amp; Tracking</a></h3></li>
       <li><span>03</span><h3><a href="{{ url_for('services') }}#policy">Policy Formulation &amp; Evaluation</a></h3></li>
-      <li><span>04</span><h3><a href="{{ url_for('services') }}#intelligence">Political Intelligence &amp; Campaign Security</a></h3></li>
+      <li><span>04</span><h3><a href="{{ url_for('services') }}#intelligence">Advanced Surveillance &amp; Counter-Intelligence</a></h3></li>
       <li><span>05</span><h3><a href="{{ url_for('services') }}#social">Social Media Management</a></h3></li>
     </ol>
     <a class="text-link reveal" href="{{ url_for('services') }}">See all services →</a>
@@ -76,7 +76,6 @@
     <p>{{ t('home2.88') }}</p>
     <div class="actions">
       <a class="btn" href="{{ url_for('contact') }}"><span>{{ t('home2.89') }}</span> <span aria-hidden="true">→</span></a>
-      <a class="btn btn-ghost" href="tel:{{ site.phone_link }}"><span>{{ t('home2.90') }}</span> {{ site.phone }}</a>
     </div>
   </div>
 </section>
