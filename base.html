@@ -15,7 +15,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{{ site.name }}{% endblock %}</title>
   <meta name="description" content="{% block description %}{{ t('meta.description', name=site.name) }}{% endblock %}">
-  <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="{{ url_for('static', filename='favicon-96.png') }}">
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ url_for('static', filename='favicon-192.png') }}">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ site.name }}">
   <meta property="og:title" content="{{ self.title() }}">
@@ -31,7 +34,7 @@
        "publisher": {"@id": site.url ~ "/#org"}},
       {"@type": "ProfessionalService", "@id": site.url ~ "/#org",
        "name": site.legal_name, "alternateName": ["AlphaNode Consultancy", "AlphaNode"],
-       "url": site.url ~ "/", "logo": site.url ~ url_for('static', filename='mark.png'),
+       "url": site.url ~ "/", "logo": {"@type": "ImageObject", "url": site.url ~ url_for('static', filename='logo-square.png'), "width": 288, "height": 288},
        "image": site.url ~ url_for('static', filename='og-banner.png'),
        "description": "Political research and consulting firm in Jaipur: political strategy, booth-level research, electoral data analytics and campaign management for leaders and campaigns across India.",
        "email": site.contact_email, "telephone": site.phone,
