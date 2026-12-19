@@ -41,7 +41,7 @@ a { color: var(--hi); }
 .brand-text { display: inline-grid; grid-template-columns: auto auto; line-height: 1; }
 .brand-text b { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 1.35rem; color: #12408f; letter-spacing: .02em; }
 .brand-text b.k { color: #12408f; margin-right: -.02em; }
-.brand-text small { grid-column: 1 / -1; display: flex; justify-content: space-between; font-family: "Montserrat", sans-serif; font-size: .64rem; font-weight: 700; color: #262b33; margin-top: 5px; }
+.brand-text small { grid-column: 1 / -1; display: flex; justify-content: space-between; font-family: "Montserrat", sans-serif; font-size: .7rem; font-weight: 800; color: #262b33; margin-top: 5px; }
 .brand-text small i { font-style: normal; }
 .brand-text small i.gap { width: .35em; }
 /* One right-aligned cluster: compact text links, then Contact us */
@@ -142,17 +142,16 @@ a { color: var(--hi); }
   .strip, .footer-grid { grid-template-columns: minmax(0, 1fr); }
   .brand img { height: 44px; }
   .brand-text b { font-size: 1.12rem; }
-  .brand-text small { font-size: .55rem; }
+  .brand-text small { font-size: .6rem; }
   .nav { gap: .9rem; }
 }
 @media (max-width: 420px) {
   .brand img { height: 36px; }
   .brand-text b { font-size: .92rem; }
-  .brand-text small { font-size: .45rem; }
+  .brand-text small { font-size: .49rem; }
   .nav { gap: .6rem; }
   .container.nav { padding: 0 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
 }
-.footer-bottom .map-credit{opacity:.7;margin-left:.4rem}
