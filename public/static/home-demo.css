@@ -125,6 +125,7 @@
 .dz .team .inst-logo img{padding:24px}
 .dz .team .inst-logo img[src$="tiss.png"],.dz .team .inst-logo img[src$="nlud.png"]{padding:30px}
 .dz .team .inst-logo img[src$="jnu.png"]{padding:36px 40px 44px}
+.dz .team .inst-logo img[src$="lnmiit.png"]{padding:16px}
 
 /* Closing call-to-action: keep heading and line centred */
 .dz .home-cta h2,.dz .home-cta p{margin-left:auto;margin-right:auto;text-wrap:balance}
