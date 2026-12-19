@@ -1,5 +1,5 @@
-// Home hero: a turning see-through gold wireframe globe drawn on a canvas.
-// Land is shown as dots (India in brighter gold); thin gold lines link a few
+// Home hero: a turning see-through wireframe globe drawn on a canvas.
+// Land is shown as dots in the logo blue (India in a brighter blue); thin gold lines link a few
 // cities to Jaipur. No libraries. Pauses when off-screen; turns more slowly
 // (and without the moving sparks) when the visitor prefers reduced motion.
 (function () {
@@ -38,7 +38,7 @@
 
   // Rotate a point by the current spin and tilt; returns screen x, y and depth z (-1..1)
   var P = { halo: "18,64,143", haloA: .22, body: ["#1b3f85", "#0d2a5e", "#061633"], rim: "rgba(184,137,47,.7)",
-            grid: "160,116,30", gridA: .8, land: "154,112,32", india: "212,168,75", arc: "154,112,32", hub: "#9a7020", spark: "#d4a84b" };
+            grid: "160,116,30", gridA: .8, land: "18,80,148", india: "62,122,171", arc: "154,112,32", hub: "#12509a", spark: "#3e7aab" };
 
   function proj(p, cs, sn) {
     var x = p.x * cs + p.z * sn, z = -p.x * sn + p.z * cs;
