@@ -2,6 +2,16 @@
 <html lang="{{ lang }}">
 <head>
   <meta charset="utf-8">
+  {% if site.google_tag %}
+  <!-- Google tag (Google Analytics) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_tag }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '{{ site.google_tag }}');
+  </script>
+  {% endif %}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{{ site.name }}{% endblock %}</title>
   <meta name="description" content="{% block description %}{{ t('meta.description', name=site.name) }}{% endblock %}">

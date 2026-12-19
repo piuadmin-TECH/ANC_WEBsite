@@ -69,7 +69,8 @@ SITE = {
     "grievance_email": "ishaan.mattoo@alphanc.in",                  # data deletion + complaints
     "policy_effective_date": "18 December 2026",
     "domain": "alphanc.in",
-    "url": "https://www.alphanc.in",                                  # main address: sitemap, robots.txt, canonical links
+    "url": "https://www.alphanc.in",
+    "google_tag": "G-011X9BF2GE",                                     # Google Analytics Measurement ID (public, not a secret)                                  # main address: sitemap, robots.txt, canonical links
 }
 
 # Wording for the home page lives in translations_new.py
