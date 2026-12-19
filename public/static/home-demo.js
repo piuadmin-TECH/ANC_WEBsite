@@ -46,7 +46,13 @@ const INSTITUTES = [
   { name: "University of Delhi", short: "DU", logo: "/static/institutes/du.png" },
   { name: "Tata Institute of Social Sciences", short: "TISS", logo: "/static/institutes/tiss.png" },
   { name: "Jawaharlal Nehru University", short: "JNU", logo: "/static/institutes/jnu.png" },
-  { name: "Indian Institute of Mass Communication", short: "IIMC", logo: "/static/institutes/iimc-mc.png" }
+  { name: "Indian Institute of Mass Communication", short: "IIMC", logo: "/static/institutes/iimc-mc.png" },
+  { name: "Gujarat Technological University", short: "GTU", logo: "/static/institutes/gtu.png" },
+  { name: "Panjab University", short: "PU", logo: "/static/institutes/pu.png" },
+  { name: "University of Rajasthan", short: "UOR", logo: "/static/institutes/uor.png" },
+  { name: "IIT Jodhpur", short: "IITJ", logo: "/static/institutes/iitj.png" },
+  { name: "MNIT Jaipur", short: "MNIT", logo: "/static/institutes/mnit.png" },
+  { name: "LNMIIT Jaipur", short: "LNMIIT", logo: "/static/institutes/lnmiit.png" }
 ];
 const teamEl = document.getElementById("team-slider");
 if (teamEl) {

@@ -34,7 +34,8 @@ PUBLIC_FILES = {"style.css", "hero.css", "home.css", "home-demo.css", "home-demo
                 "hero-1.mp4", "hero-2.mp4", "hero-1.webm", "hero-2.webm", "hero-1.jpg", "hero-2.jpg"}
 # Institute logos shown under "Our Team's Background" on the home page.
 PUBLIC_FILES |= {"institutes/%s.png" % n for n in (
-    "iitd", "iitm", "iitr", "iitbhu", "nlud", "iimc-cal", "iima", "du", "tiss", "jnu", "iimc-mc")}
+    "iitd", "iitm", "iitr", "iitbhu", "nlud", "iimc-cal", "iima", "du", "tiss", "jnu", "iimc-mc",
+    "gtu", "pu", "uor", "iitj", "mnit", "lnmiit")}
 
 
 @app.route("/static/<path:filename>", endpoint="static")
