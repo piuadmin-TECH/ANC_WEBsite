@@ -30,7 +30,7 @@ STATIC_DIR = os.path.join(BASE_DIR, "public", "static")
 app = Flask(__name__, template_folder=BASE_DIR, static_folder=None)
 
 PUBLIC_FILES = {"style.css", "hero.css", "home.css", "home-demo.css", "home-demo.js", "network.js", "globe.js",
-                "favicon.png", "favicon-48.png", "favicon-96.png", "favicon-192.png", "logo-square.png", "mark.png", "og-banner.png", "og-services.png", "og-about.png", "og-careers.png",
+                "favicon-96.png", "favicon-192.png", "logo-square.png", "mark.png", "og-banner.png", "og-services.png", "og-about.png", "og-careers.png",
                 "hero-1.mp4", "hero-2.mp4", "hero-1.webm", "hero-2.webm", "hero-1.jpg", "hero-2.jpg"}
 # Institute logos shown under "Our Team's Background" on the home page.
 PUBLIC_FILES |= {"institutes/%s.png" % n for n in (
