@@ -18,8 +18,8 @@
   <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ site.name }}">
-  <meta property="og:title" content="{{ site.name }}">
-  <meta property="og:description" content="{{ t('site.tagline') }}">
+  <meta property="og:title" content="{{ self.title() }}">
+  <meta property="og:description" content="{{ self.description() }}">
   {% if request.path == '/' %}
   <!-- Company details for Google (structured data) -->
   <script type="application/ld+json">
@@ -44,25 +44,30 @@
   {% endif %}
   <link rel="canonical" href="{{ site.url }}{{ request.path }}">
   <meta property="og:url" content="{{ site.url }}{{ request.path }}">
-  <meta property="og:image" content="{{ site.url }}{{ url_for('static', filename='og-banner.png') }}">
+  {% set og_image = {'services': 'og-services.png', 'about': 'og-about.png', 'careers': 'og-careers.png'}.get(request.endpoint, 'og-banner.png') %}
+  <meta property="og:image" content="{{ site.url }}{{ url_for('static', filename=og_image) }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="{{ site.name }}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@800&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  {% set fonts_url = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@800&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@500&display=swap" %}
+  <link rel="preload" as="style" href="{{ fonts_url }}">
+  <link rel="stylesheet" href="{{ fonts_url }}" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="{{ fonts_url }}"></noscript>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='hero.css') }}">
   {% block head %}{% endblock %}
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   {% set page = request.endpoint %}
   <header class="site-header">
     <div class="container nav">
-      <a class="brand" href="{{ url_for('home') }}" aria-label="{{ site.name }} home">
-        <img src="{{ url_for('static', filename='mark.png') }}" alt="">
-        <span class="brand-text"><b>ALPHA</b><b class="k">NODE</b><small aria-hidden="true">{% for ch in "CONSULTANCY LLP" %}<i{% if ch == " " %} class="gap"{% endif %}>{{ ch }}</i>{% endfor %}</small></span>
+      <a class="brand" href="{{ url_for('home') }}">
+        <img src="{{ url_for('static', filename='mark.png') }}" alt="" width="240" height="226">
+        <span class="sr-only">{{ site.name }}</span><span class="brand-text" aria-hidden="true"><b>ALPHA</b><b class="k">NODE</b><small aria-hidden="true">{% for ch in "CONSULTANCY LLP" %}<i{% if ch == " " %} class="gap"{% endif %}>{{ ch }}</i>{% endfor %}</small></span>
       </a>
       
       <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open menu">
@@ -77,7 +82,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% if messages %}
         <div class="container flashes">
@@ -95,16 +100,16 @@
         <p>{{ t('site.tagline') }}.<br>{{ t('footer.based', city=t('site.city')) }}</p>
       </div>
       <div>
-        <h4>{{ t('footer.office') }}</h4>
+        <h2>{{ t('footer.office') }}</h2>
         <p>{% for line in site.address_lines %}{{ line }}<br>{% endfor %}</p>
       </div>
       <div>
-        <h4>{{ t('footer.contact') }}</h4>
+        <h2>{{ t('footer.contact') }}</h2>
         <p><a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a><br>
            <a href="tel:{{ site.phone_link }}">{{ site.phone }}</a></p>
       </div>
       <div>
-        <h4>{{ t('footer.legal') }}</h4>
+        <h2>{{ t('footer.legal') }}</h2>
         <p><a href="{{ url_for('privacy') }}">{{ t('footer.privacy') }}</a><br>
            <a href="{{ url_for('terms') }}">{{ t('footer.terms') }}</a><br>
            <a href="{{ url_for('data_deletion') }}">{{ t('footer.deletion') }}</a></p>

@@ -93,7 +93,7 @@ NEW_EN = {
     "home2.86": "READY WHEN YOU ARE",
     "home2.87": "Know Your Ground Reality⁠—Before Your Rivals Exploit It.",
     "home2.88": "Name your constituency and the strategic question on your mind. AlphaNode’s leadership team responds privately within two working days.",
-    "home2.89": "Request a Confidential Seat Briefing",
+    "home2.89": "Request a strategy briefing",
     "home2.90": "Call",
     "home2.91": "Tight elections rarely slip on polling day; they erode months earlier inside misread booths, quiet voter drift, and inner-circle echo chambers. Speak directly with our leadership team for an unfiltered, data-backed read on voter mood, cadre readiness, and emerging opposition moves in your seat.",
     "home2.92": "Leadership-Only Discretion",

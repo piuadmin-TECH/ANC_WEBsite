@@ -4,5 +4,25 @@
     "app.py": {
       "excludeFiles": "{public/**,.git/**,.venv/**,venv/**,__pycache__/**}"
     }
-  }
+  },
+  "headers": [
+    {
+      "source": "/static/(.*)\\.(css|js)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/static/(.*)\\.(png|jpg|jpeg|webp|svg|mp4|webm|ico)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    }
+  ]
 }

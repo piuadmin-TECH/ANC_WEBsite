@@ -82,7 +82,7 @@ TEXT = {
         "value3.text": "Client work stays private. We handle data responsibly and in line with Indian data protection law.",
         "about.cta_h2": "Let's work together",
         "about.cta_p": "Tell us about your research needs, and we'll get back to you within two working days.",
-        "about.cta_btn": "Contact us",
+        "about.cta_btn": "Request a strategy briefing",
 
         # Careers
         "careers.title": "Careers",

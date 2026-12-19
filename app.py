@@ -30,7 +30,7 @@ STATIC_DIR = os.path.join(BASE_DIR, "public", "static")
 app = Flask(__name__, template_folder=BASE_DIR, static_folder=None)
 
 PUBLIC_FILES = {"style.css", "hero.css", "home.css", "home-demo.css", "home-demo.js", "network.js", "globe.js",
-                "favicon.png", "mark.png", "og-banner.png",
+                "favicon.png", "mark.png", "og-banner.png", "og-services.png", "og-about.png", "og-careers.png",
                 "hero-1.mp4", "hero-2.mp4", "hero-1.webm", "hero-2.webm", "hero-1.jpg", "hero-2.jpg"}
 # Institute logos shown under "Our Team's Background" on the home page.
 PUBLIC_FILES |= {"institutes/%s.png" % n for n in (
@@ -65,8 +65,8 @@ SITE = {
     "city": "Jaipur, Rajasthan",
     "legal_name": "AlphaNode Consultancy LLP",
     "careers_email": "hr@alphanc.in",
-    "grievance_officer": "Ishaan Mattoo",
-    "grievance_email": "ishaan.mattoo@alphanc.in",                  # data deletion + complaints
+    "grievance_officer": "Ishaan Agarwal",
+    "grievance_email": "admin@alphanc.in",                        # data deletion + complaints
     "policy_effective_date": "18 December 2026",
     "domain": "alphanc.in",
     "url": "https://www.alphanc.in",                                  # main address: sitemap, robots.txt, canonical links
@@ -131,6 +131,27 @@ def data_deletion():
 @app.route("/terms")
 def terms():
     return render_template("terms.html")
+
+
+# Stylesheets and scripts get "?v=<release>" so browsers can keep them
+# cached for a long time yet still pick up changes after each release.
+ASSET_VERSION = (os.environ.get("VERCEL_GIT_COMMIT_SHA") or "dev")[:8]
+
+
+@app.url_defaults
+def static_asset_version(endpoint, values):
+    if endpoint == "static" and values.get("filename", "").endswith((".css", ".js")):
+        values.setdefault("v", ASSET_VERSION)
+
+
+@app.before_request
+def drop_trailing_slash():
+    # /about/ -> /about (keeps one address per page)
+    path = request.path
+    if path != "/" and path.endswith("/"):
+        target = path.rstrip("/") or "/"
+        qs = request.query_string.decode()
+        return redirect(target + ("?" + qs if qs else ""), code=308)
 
 
 @app.route("/contact", methods=["GET", "POST"])

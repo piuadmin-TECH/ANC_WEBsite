@@ -7,7 +7,7 @@
   --line: #e2d6bb; --line-2: #d4c39c;
   --text: #262b33; --muted: #5f6672; --head: #262b33;
   --accent: #d4a84b; --accent-ink: #262b33; --accent-rgb: 212, 168, 75;
-  --hi: #9a7020; --hi-2: #d4a84b; --net: 212, 168, 75;
+  --hi: #85601a; --hi-2: #d4a84b; --net: 212, 168, 75;
   --ghost: #d4c39c; --ghost-ink: #262b33;
   --input: #fffdf8; --foot: #2e3440;
   --ok-bg: #e8f5ec; --ok-ink: #17603a; --err-bg: #fdecec; --err-ink: #8a1f1f;
@@ -47,7 +47,7 @@ a { color: var(--hi); }
 /* One right-aligned cluster: compact text links, then Contact us */
 .nav-links { display: flex; align-items: center; gap: .85rem; margin-left: auto; order: 1; }
 .nav-links a:not(.btn) { color: #262b33; text-decoration: none; font-weight: 500; padding: .2rem .15rem; }
-.nav-links a:not(.btn):hover, .nav-links a.active { color: #9a7020; }
+.nav-links a:not(.btn):hover, .nav-links a.active { color: #85601a; }
 .nav-links .btn { margin-left: .35rem; flex: none; }
 .nav-toggle, .nav-burger { display: none; }
 
@@ -115,7 +115,7 @@ a { color: var(--hi); }
 .site-footer { color: rgba(255, 255, 255, .7); padding: 64px 0 0; font-size: .95rem; background: var(--foot); }
 .site-footer a { color: rgba(255, 255, 255, .7); text-decoration: none; }
 .site-footer a:hover { color: #fff; }
-.site-footer h4 { font-family: "Sora", sans-serif; color: #fff; margin: 0 0 .8rem; font-size: 1rem; }
+.site-footer h2 { font-family: "Sora", sans-serif; color: #fff; margin: 0 0 .8rem; font-size: 1rem; line-height: 1.65; letter-spacing: normal; font-weight: 700; }
 .footer-grid { display: grid; grid-template-columns: 1.6fr 1.4fr 1fr 1fr; gap: 2rem; }
 .footer-brand { font-family: "Montserrat"; font-weight: 800; font-size: 1.3rem; color: #fff; margin-bottom: .5rem; }
 .footer-brand span { color: #d4a84b; }
@@ -155,3 +155,12 @@ a { color: var(--hi); }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* Accessibility: screen-reader-only text and "Skip to content" link */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip-link { position: absolute; left: 1rem; top: -100px; z-index: 1000; background: #262b33; color: #fff; padding: .7rem 1.1rem; border-radius: 8px; font-weight: 600; text-decoration: none; }
+.skip-link:focus { top: 1rem; }
+main:focus { outline: none; }
+
+/* Long web addresses in legal text wrap on small phones */
+.prose p, .prose li { overflow-wrap: anywhere; }

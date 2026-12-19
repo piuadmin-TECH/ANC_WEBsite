@@ -1,7 +1,7 @@
 /* Home page (minimal). The hero is cream,
    with the words on the left and a turning half globe coming in from the right. */
 .home-hero, .home-cta {
-  --h-bg: #f4ecdc; --h-head: #15120c; --h-text: #5c5446; --h-kicker: #9a7020;
+  --h-bg: #f4ecdc; --h-head: #15120c; --h-text: #5c5446; --h-kicker: #85601a;
   --h-ghost: rgba(21, 18, 12, .28); --h-ghost-ink: #15120c;
 }
 
