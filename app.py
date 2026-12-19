@@ -69,6 +69,7 @@ SITE = {
     "grievance_email": "ishaan.mattoo@alphanc.in",                  # data deletion + complaints
     "policy_effective_date": "18 December 2026",
     "domain": "alphanc.in",
+    "url": "https://www.alphanc.in",                                  # main address: sitemap, robots.txt, canonical links
 }
 
 # Wording for the home page lives in translations_new.py
@@ -169,14 +170,14 @@ def healthz():
 @app.route("/robots.txt")
 def robots_txt():
     """Tells search engines they may index the site and where the sitemap is."""
-    text = "User-agent: *\nAllow: /\nDisallow: /healthz\n\nSitemap: " + request.url_root.rstrip("/") + "/sitemap.xml\n"
+    text = "User-agent: *\nAllow: /\nDisallow: /healthz\n\nSitemap: " + SITE["url"] + "/sitemap.xml\n"
     return Response(text, mimetype="text/plain")
 
 
 @app.route("/sitemap.xml")
 def sitemap_xml():
-    """Lists the public pages for search engines. Built from the site's own address, so it works on any domain."""
-    base = request.url_root.rstrip("/")
+    """Lists the public pages for search engines. Always uses the main address in SITE["url"]."""
+    base = SITE["url"]  # always the main address, whichever address the visitor used
     paths = ["/", "/about", "/services", "/careers", "/contact",
              "/privacy-policy", "/terms", "/data-deletion"]
     items = "".join("  <url><loc>%s%s</loc></url>\n" % (base, p) for p in paths)
