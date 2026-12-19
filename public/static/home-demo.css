@@ -164,3 +164,6 @@
 @media (max-width:960px){.dz .rd-box{grid-template-columns:1fr}.dz .rd-tabs{border-right:0}.dz .rd-screen{grid-template-columns:1fr;justify-items:center;text-align:center}.dz .rd-panels{min-height:210px;width:100%}.dz .rd-radar{max-width:170px}}
 @media (prefers-reduced-motion:reduce){.dz .rd-sweep,.dz .rd-radar .bl,.dz .rd-tabs em{animation:none}}
 .dz .rd-radar .rd-sweep path{fill:url(#rdg);stroke:none}
+/* hero headline on two lines; intelligence heading on one line and its intro on two (wide screens) */
+@media (min-width:900px){.dz .home-hero h1{max-width:none;white-space:nowrap}}
+@media (min-width:1100px){.dz .rd-head{max-width:1080px}.dz .rd-head h2{white-space:nowrap}.dz .rd-head .lead-text{max-width:none}}
