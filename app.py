@@ -213,7 +213,7 @@ def send_contact_email(name, sender_email, message):
     msg = EmailMessage()
     msg["Subject"] = f"Website enquiry from {name}"
     msg["From"] = user
-    msg["To"] = os.environ.get("CONTACT_TO", "admin@alphanc.in")
+    msg["To"] = os.environ.get("CONTACT_TO", "contact@alphanc.in")
     msg["Reply-To"] = sender_email
     msg.set_content(f"Name: {name}\nEmail: {sender_email}\n\n{message}")
 
