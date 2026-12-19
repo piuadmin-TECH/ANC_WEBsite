@@ -53,11 +53,11 @@ SITE = {
     "name": "AlphaNode Consultancy LLP",
     "tagline": "Data-driven political research and analytics",
     "email": os.environ.get("SITE_EMAIL", "admin@alphanc.in"),       # general enquiries (legal pages)
-    "contact_email": "admin@alphanc.in",                            # Contact page + footer
+    "contact_email": "contact@alphanc.in",                            # Contact page + footer
     "phone": "+91 93588 69445",
     "phone_link": "+919358869445",
     "address_lines": [
-        "SP-A, 4th Floor, Sudarshanpura",
+        "Sudarshanpura",
         "Bais Godam",
         "Jaipur, Rajasthan 302006, India",
     ],

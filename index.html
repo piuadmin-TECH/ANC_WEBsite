@@ -11,7 +11,6 @@
   <div class="globe-wrap" aria-hidden="true"><canvas id="globe"></canvas></div>
   <div class="container">
     <div class="hero-copy">
-      <p class="kicker">{{ t('home2.02') }}</p>
       <h1>{{ t('home2.01')|safe }}</h1>
       <p class="hero-lead">{{ t('home2.03') }}</p>
       <div class="actions">
@@ -24,7 +23,7 @@
 
 <section class="mapsec" id="mapsec"><div class="wrap grid">
   <div><h2>Where we have worked</h2></div>
-  <div><div class="india" id="map-main"></div><p class="credit">Map: MapSVG, CC BY 4.0.</p></div>
+  <div><div class="india" id="map-main"></div></div>
 </div></section>
 
 <!-- SERVICES: names only; full descriptions are on the Services page -->
@@ -34,10 +33,11 @@
     <h2 class="reveal">Our services</h2>
     <ol class="list3 svc-names reveal">
       <li><span>01</span><h3><a href="{{ url_for('services') }}#strategy">Political Strategy</a></h3></li>
-      <li><span>02</span><h3><a href="{{ url_for('services') }}#campaign">Campaign Strategy &amp; Tracking</a></h3></li>
+      <li><span>02</span><h3><a href="{{ url_for('services') }}#campaign">Campaign Strategy &amp; Management</a></h3></li>
       <li><span>03</span><h3><a href="{{ url_for('services') }}#policy">Policy Formulation &amp; Evaluation</a></h3></li>
       <li><span>04</span><h3><a href="{{ url_for('services') }}#intelligence">Advanced Surveillance &amp; Counter-Intelligence</a></h3></li>
       <li><span>05</span><h3><a href="{{ url_for('services') }}#social">Social Media Management</a></h3></li>
+      <li><span>06</span><h3><a href="{{ url_for('services') }}#data">Data Sciences and AI Command</a></h3></li>
     </ol>
     <a class="text-link reveal" href="{{ url_for('services') }}">See all services →</a>
   </div>
