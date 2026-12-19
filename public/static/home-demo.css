@@ -180,3 +180,6 @@
 .dz .home-hero .globe-wrap{--g:420px;transform:none;left:50%;right:auto;margin-left:calc(var(--g)/-2);top:auto;bottom:calc(var(--g)/-2 + 10px)}
 .dz .hero-bg::after{background:linear-gradient(to bottom,rgba(251,248,241,.55),rgba(251,248,241,.8) 60%,#fbf8f1)}
 }
+/* research grid: panels share one grid cell so the box grows to fit the longest text */
+.dz .rd-panels{display:grid;min-height:0}
+.dz .rd-p{position:relative;inset:auto;grid-area:1/1}
