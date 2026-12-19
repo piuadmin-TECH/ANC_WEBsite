@@ -51,8 +51,7 @@ const INSTITUTES = [
   { name: "Panjab University", short: "PU", logo: "/static/institutes/pu.png" },
   { name: "University of Rajasthan", short: "UOR", logo: "/static/institutes/uor.png" },
   { name: "IIT Jodhpur", short: "IITJ", logo: "/static/institutes/iitj.png" },
-  { name: "MNIT Jaipur", short: "MNIT", logo: "/static/institutes/mnit.png" },
-  { name: "LNMIIT Jaipur", short: "LNMIIT", logo: "/static/institutes/lnmiit.png" }
+  { name: "MNIT Jaipur", short: "MNIT", logo: "/static/institutes/mnit.png" }
 ];
 const teamEl = document.getElementById("team-slider");
 if (teamEl) {
