@@ -66,9 +66,6 @@ Edit on GitHub or push a branch → Vercel creates a Preview deployment. Merging
 - Hero GIFs (`hero-1.gif` / `hero-2.gif`) are ~3 MB each; they are under `public/static/` so the **CDN** serves them (avoids the ~4.5 MB function response limit).
 - Hobby includes free monthly quotas (CPU, invocations, bandwidth). Stay within them for a small company site.
 
-## Optional: Render blueprint
-`render.yaml` remains for anyone still using Render, but **Vercel is the supported path**. Prefer the steps above.
-
 ## Adding features later
 - Database (client logins, saved enquiries, research archive): add Flask-SQLAlchemy + a free Postgres (e.g. Neon free tier) if needed.
 - User accounts: Flask-Login.
