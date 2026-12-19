@@ -32,7 +32,7 @@
 .dz .wm i{font-style:normal}
 .dz .wm i.g{width:.35em}
 .dz .bar nav{display:flex;gap:1.6rem;font-weight:500}
-.dz .bar nav span:first-child{color:#9a7020}
+.dz .bar nav span:first-child{color:#85601a}
 @media(max-width:700px){.dz .bar nav{display:none}}
 .dz .intro{padding:48px 0 8px}
 .dz .intro h1{font-size:clamp(1.8rem,3.6vw,2.6rem)}
@@ -41,7 +41,7 @@
 .dz .pick{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.8rem 0 0}
 .dz .pick button{border:1px solid var(--line);background:#fffdf8;color:var(--ink);border-radius:999px;padding:.65rem 1.1rem;min-height:44px;font-weight:600}
 .dz .pick button[aria-selected=true]{background:var(--gold);color:#262b33;border-color:var(--gold)}
-.dz .pick button span{color:#9a7020;margin-right:.35rem}
+.dz .pick button span{color:#85601a;margin-right:.35rem}
 .dz .view{padding:36px 0 64px}
 .dz .view[hidden]{display:none}
 .dz .vhead{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:1.4rem;flex-wrap:wrap}
@@ -189,9 +189,10 @@
 .dz .home-cta .cta-body{max-width:760px;white-space:normal;line-height:1.75;margin-top:1rem}
 .dz .home-cta .cta-grid{list-style:none;padding:0;margin:2.4rem auto 2.2rem;max-width:1080px;display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;text-align:left}
 .dz .home-cta .cta-grid li{background:#fffaf0;border:1px solid rgba(154,112,32,.22);border-radius:16px;padding:1.5rem 1.4rem}
-.dz .home-cta .cta-ic{display:inline-flex;width:42px;height:42px;border-radius:50%;align-items:center;justify-content:center;background:rgba(201,155,63,.14);color:#9a7020}
+.dz .home-cta .cta-ic{display:inline-flex;width:42px;height:42px;border-radius:50%;align-items:center;justify-content:center;background:rgba(201,155,63,.14);color:#85601a}
 .dz .home-cta .cta-ic svg{width:22px;height:22px}
 .dz .home-cta .cta-grid h3{font-family:Sora,sans-serif;font-size:1.08rem;color:var(--h-head);margin:.9rem 0 .45rem}
 .dz .home-cta .cta-grid p{margin:0;max-width:none;white-space:normal;font-size:.97rem;line-height:1.65}
 @media (max-width:860px){.dz .home-cta .cta-grid{grid-template-columns:1fr;max-width:520px}}
 @media (max-width:700px){.dz .home-cta .actions .btn{width:100%;justify-content:center;white-space:nowrap;font-size:.95rem;padding-left:1rem;padding-right:1rem}}
+@media (max-width:360px){.dz .home-cta .actions .btn{font-size:.8rem;padding-left:.6rem;padding-right:.6rem;gap:.35rem}}

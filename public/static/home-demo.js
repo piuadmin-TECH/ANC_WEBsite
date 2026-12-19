@@ -57,7 +57,7 @@ const INSTITUTES = [
 const teamEl = document.getElementById("team-slider");
 if (teamEl) {
   teamEl.innerHTML = INSTITUTES.map(m => {
-    const mark = m.logo ? '<img src="' + m.logo + '" alt="' + m.name + ' logo">' : '<span class="logo-ph" aria-hidden="true">' + (m.short || "LOGO") + '</span>';
+    const mark = m.logo ? '<img src="' + m.logo + '" alt="' + m.name + ' logo" width="150" height="150" loading="lazy" decoding="async">' : '<span class="logo-ph" aria-hidden="true">' + (m.short || "LOGO") + '</span>';
     return '<article class="inst-card"><div class="inst-logo">' + mark + '</div><p class="inst-name">' + m.name + "</p></article>";
   }).join("");
   let teamHold = 0;

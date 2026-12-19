@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block title %}Privacy Policy | {{ site.name }}{% endblock %}
+{% block description %}How AlphaNode Consultancy LLP collects, uses and protects personal data under India&#39;s DPDP Act, 2023, and how to exercise your rights.{% endblock %}
 {% block content %}
 <section class="page">
   <div class="container prose">
@@ -57,7 +58,7 @@
     <h2>10. Grievance Officer and complaints</h2>
     <p>If you have a concern about how we handle your personal data, contact our Grievance Officer. We will acknowledge your complaint within 48 hours and aim to resolve it within 30 days.</p>
     <p>{{ site.legal_name }}<br>
-       Grievance Officer: Ishaan Mattoo (<a href="mailto:{{ site.grievance_email }}">{{ site.grievance_email }}</a>)<br>
+       Grievance Officer: {{ site.grievance_officer }} (<a href="mailto:{{ site.grievance_email }}">{{ site.grievance_email }}</a>)<br>
        {% for line in site.address_lines %}{{ line }}<br>{% endfor %}
        General enquiries: <a href="mailto:{{ site.email }}">{{ site.email }}</a><br>
        Phone: {{ site.phone }}</p>
