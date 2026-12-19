@@ -7,7 +7,7 @@ NEW_EN = {
     "home3.services": "Our services",
     "home2.01": "Win the booth<br>before the <span class=\"grad\">vote is cast.</span>",
     "home2.02": "AI-Driven Political Intelligence",
-    "home2.03": "AlphaNode fuses election results, field surveys and real-time media signals into one AI-powered command centre, so leaders see where support is moving and act first.",
+    "home2.03": "AlphaNode integrates past electoral data, on‑ground field surveys, and live media signals into one verified command view—so campaign leadership spots shifting support early and acts before rivals do.",
     "home2.04": "Request a strategy briefing",
     "home2.05": "See the constituency map",
     "home2.06": "Booth-level precision",
