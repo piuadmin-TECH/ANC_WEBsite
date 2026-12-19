@@ -20,6 +20,28 @@
   <meta property="og:site_name" content="{{ site.name }}">
   <meta property="og:title" content="{{ site.name }}">
   <meta property="og:description" content="{{ t('site.tagline') }}">
+  {% if request.path == '/' %}
+  <!-- Company details for Google (structured data) -->
+  <script type="application/ld+json">
+  {{ {
+    "@context": "https://schema.org",
+    "@graph": [
+      {"@type": "WebSite", "@id": site.url ~ "/#website", "url": site.url ~ "/",
+       "name": "AlphaNode Consultancy", "alternateName": ["AlphaNode", "AlphaNode Consultancy LLP", "alphanc.in"],
+       "publisher": {"@id": site.url ~ "/#org"}},
+      {"@type": "ProfessionalService", "@id": site.url ~ "/#org",
+       "name": site.legal_name, "alternateName": ["AlphaNode Consultancy", "AlphaNode"],
+       "url": site.url ~ "/", "logo": site.url ~ url_for('static', filename='mark.png'),
+       "image": site.url ~ url_for('static', filename='og-banner.png'),
+       "description": "Political research and consulting firm in Jaipur: political strategy, booth-level research, electoral data analytics and campaign management for leaders and campaigns across India.",
+       "email": site.contact_email, "telephone": site.phone,
+       "address": {"@type": "PostalAddress", "streetAddress": "Sudarshanpura, Bais Godam", "addressLocality": "Jaipur",
+                   "addressRegion": "Rajasthan", "postalCode": "302006", "addressCountry": "IN"},
+       "areaServed": "IN", "sameAs": [site.linkedin]}
+    ]
+  } | tojson }}
+  </script>
+  {% endif %}
   <link rel="canonical" href="{{ site.url }}{{ request.path }}">
   <meta property="og:url" content="{{ site.url }}{{ request.path }}">
   <meta property="og:image" content="{{ site.url }}{{ url_for('static', filename='og-banner.png') }}">
