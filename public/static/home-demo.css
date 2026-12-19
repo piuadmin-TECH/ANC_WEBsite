@@ -133,7 +133,7 @@
 /* Hero: play each clip to its end (face, then that person's hand voting), then fade to the other */
 .dz .hero-bg.seq .sc{animation:none;transition:opacity .7s ease}
 .dz .hero-bg.seq .sc.on{opacity:1}
-@media (min-width:900px){.dz .home-cta h2,.dz .home-cta p{max-width:none;white-space:nowrap}}
+
 /* intelligence console */
 .dz .rd-head{text-align:center;max-width:760px;margin:0 auto 2.6rem}
 .dz .rd-head .lead-text{margin-left:auto;margin-right:auto}
@@ -183,3 +183,15 @@
 /* research grid: panels share one grid cell so the box grows to fit the longest text */
 .dz .rd-panels{display:grid;min-height:0}
 .dz .rd-p{position:relative;inset:auto;grid-area:1/1}
+/* Closing section: heading, subhead, body, three promise cards, button */
+.dz .home-cta h2{max-width:900px;white-space:normal}
+.dz .home-cta .cta-sub{max-width:720px;white-space:normal;font-size:1.15rem;color:var(--h-head);margin-top:1rem}
+.dz .home-cta .cta-body{max-width:760px;white-space:normal;line-height:1.75;margin-top:1rem}
+.dz .home-cta .cta-grid{list-style:none;padding:0;margin:2.4rem auto 2.2rem;max-width:1080px;display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;text-align:left}
+.dz .home-cta .cta-grid li{background:#fffaf0;border:1px solid rgba(154,112,32,.22);border-radius:16px;padding:1.5rem 1.4rem}
+.dz .home-cta .cta-ic{display:inline-flex;width:42px;height:42px;border-radius:50%;align-items:center;justify-content:center;background:rgba(201,155,63,.14);color:#9a7020}
+.dz .home-cta .cta-ic svg{width:22px;height:22px}
+.dz .home-cta .cta-grid h3{font-family:Sora,sans-serif;font-size:1.08rem;color:var(--h-head);margin:.9rem 0 .45rem}
+.dz .home-cta .cta-grid p{margin:0;max-width:none;white-space:normal;font-size:.97rem;line-height:1.65}
+@media (max-width:860px){.dz .home-cta .cta-grid{grid-template-columns:1fr;max-width:520px}}
+@media (max-width:700px){.dz .home-cta .actions .btn{width:100%;justify-content:center;white-space:nowrap;font-size:.95rem;padding-left:1rem;padding-right:1rem}}

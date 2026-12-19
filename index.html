@@ -73,7 +73,13 @@
 <section class="section home-cta">
   <div class="container reveal">
     <h2>{{ t('home2.87') }}</h2>
-    <p>{{ t('home2.88') }}</p>
+    <p class="cta-sub">{{ t('home2.88') }}</p>
+    <p class="cta-body">{{ t('home2.91') }}</p>
+    <ul class="cta-grid">
+      <li><span class="cta-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><h3>{{ t('home2.92') }}</h3><p>{{ t('home2.93') }}</p></li>
+      <li><span class="cta-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></span><h3>{{ t('home2.94') }}</h3><p>{{ t('home2.95') }}</p></li>
+      <li><span class="cta-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><h3>{{ t('home2.96') }}</h3><p>{{ t('home2.97') }}</p></li>
+    </ul>
     <div class="actions">
       <a class="btn" href="{{ url_for('contact') }}"><span>{{ t('home2.89') }}</span> <span aria-hidden="true">→</span></a>
     </div>
