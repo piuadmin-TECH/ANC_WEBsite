@@ -195,3 +195,10 @@
 @media (max-width:860px){.dz .home-cta .cta-grid{grid-template-columns:1fr;max-width:520px}}
 @media (max-width:700px){.dz .home-cta .actions .btn{width:100%;justify-content:center;white-space:nowrap;font-size:.95rem;padding-left:1rem;padding-right:1rem}}
 @media (max-width:360px){.dz .home-cta .actions .btn{font-size:.8rem;padding-left:.6rem;padding-right:.6rem;gap:.35rem}}
+/* Bottom section on wide screens: headline and sub-line on one line each, body text in two lines */
+@media (min-width:1200px){
+.dz .home-cta .container{max-width:1320px}
+.dz .home-cta h2{max-width:none;white-space:nowrap;font-size:clamp(2rem,3.1vw,2.6rem)}
+.dz .home-cta .cta-sub{max-width:none;white-space:nowrap;font-size:min(1.15rem,1.3vw)}
+.dz .home-cta .cta-body{max-width:1220px}
+}
