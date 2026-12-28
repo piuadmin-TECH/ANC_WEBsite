@@ -5,3 +5,4 @@ venv/
 .env
 .env.local
 .vercel
+local_submissions.log
