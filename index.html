@@ -1,15 +1,13 @@
 {% extends "base.html" %}
 {% block title %}{{ site.name }}{% endblock %}
 {% block description %}AlphaNode Consultancy LLP, Jaipur: political strategy, booth-level research, electoral data analytics and campaign management for leaders across India.{% endblock %}
-{% block head %}
-<link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='home-demo.css') }}">
-<link rel="stylesheet" href="{{ url_for('static', filename='live-hero.css') }}">
-{% endblock %}
+<style>.svc-names h3 a{color:inherit;text-decoration:none}.svc-names h3 a:hover{color:var(--hi)}.svc-names{margin-bottom:2rem}</style>{% endblock %}
 {% block content %}
 <div class="dz">
-<!-- HERO: same as the live site (cream background, two video clips, turning globe on the right) -->
-<section class="hero home-hero live-hero">
+<!-- HERO: words on the left, turning globe on the right (exact original full-bleed GIF bg) -->
+<section class="hero home-hero">
   <div class="hero-bg" aria-hidden="true"><div class="sc sc1"><video style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.14)" autoplay muted loop playsinline preload="auto" poster="{{ url_for('static', filename='hero-1.jpg') }}"><source src="{{ url_for('static', filename='hero-1.webm') }}" type='video/webm; codecs="vp9"'><source src="{{ url_for('static', filename='hero-1.mp4') }}" type="video/mp4"></video></div><div class="sc sc2"><video style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.14)" autoplay muted loop playsinline preload="auto" poster="{{ url_for('static', filename='hero-2.jpg') }}"><source src="{{ url_for('static', filename='hero-2.webm') }}" type='video/webm; codecs="vp9"'><source src="{{ url_for('static', filename='hero-2.mp4') }}" type="video/mp4"></video></div></div>
   <div class="globe-wrap" aria-hidden="true"><canvas id="globe"></canvas></div>
   <div class="container">
@@ -24,157 +22,44 @@
   </div>
 </section>
 
-<!-- FULL-SCREEN FLOATING MAJOR INDIAN CITIES & STATES MARQUEE (Clickable) -->
-<section class="cities-ribbon" aria-label="Major Indian States and Cities Network">
-  <div class="cities-ribbon-label">
-    <span class="pulse-blue"></span>
-    <strong>INDIA NETWORK NODES</strong>
-    <small>Click any city or state to inspect on map</small>
-  </div>
-  <div class="marquee-wrap">
-    <div class="marquee-track" id="cities-marquee-1">
-      <a href="#mapsec" data-state="rj" class="city-pill gold"><b>Jaipur</b> · Rajasthan HQ</a>
-      <a href="#mapsec" data-state="dl" class="city-pill"><b>New Delhi</b> · Delhi NCR</a>
-      <a href="#mapsec" data-state="mh" class="city-pill gold"><b>Mumbai</b> · Maharashtra</a>
-      <a href="#mapsec" data-state="up" class="city-pill gold"><b>Lucknow</b> · Uttar Pradesh</a>
-      <a href="#mapsec" data-state="mp" class="city-pill gold"><b>Bhopal</b> · Madhya Pradesh</a>
-      <a href="#mapsec" data-state="ka" class="city-pill gold"><b>Bengaluru</b> · Karnataka</a>
-      <a href="#mapsec" data-state="gj" class="city-pill"><b>Ahmedabad</b> · Gujarat</a>
-      <a href="#mapsec" data-state="tn" class="city-pill"><b>Chennai</b> · Tamil Nadu</a>
-      <a href="#mapsec" data-state="wb" class="city-pill"><b>Kolkata</b> · West Bengal</a>
-      <a href="#mapsec" data-state="tg" class="city-pill"><b>Hyderabad</b> · Telangana</a>
-      <a href="#mapsec" data-state="rj" class="city-pill gold"><b>Jaipur</b> · Rajasthan HQ</a>
-      <a href="#mapsec" data-state="dl" class="city-pill"><b>New Delhi</b> · Delhi NCR</a>
-      <a href="#mapsec" data-state="mh" class="city-pill gold"><b>Mumbai</b> · Maharashtra</a>
-      <a href="#mapsec" data-state="up" class="city-pill gold"><b>Lucknow</b> · Uttar Pradesh</a>
-      <a href="#mapsec" data-state="mp" class="city-pill gold"><b>Bhopal</b> · Madhya Pradesh</a>
-      <a href="#mapsec" data-state="ka" class="city-pill gold"><b>Bengaluru</b> · Karnataka</a>
-      <a href="#mapsec" data-state="gj" class="city-pill"><b>Ahmedabad</b> · Gujarat</a>
-      <a href="#mapsec" data-state="tn" class="city-pill"><b>Chennai</b> · Tamil Nadu</a>
-      <a href="#mapsec" data-state="wb" class="city-pill"><b>Kolkata</b> · West Bengal</a>
-      <a href="#mapsec" data-state="tg" class="city-pill"><b>Hyderabad</b> · Telangana</a>
-    </div>
-    <div class="marquee-track reverse" id="cities-marquee-2">
-      <a href="#mapsec" data-state="br" class="city-pill"><b>Patna</b> · Bihar</a>
-      <a href="#mapsec" data-state="pb" class="city-pill"><b>Chandigarh</b> · Punjab</a>
-      <a href="#mapsec" data-state="hr" class="city-pill"><b>Gurugram</b> · Haryana</a>
-      <a href="#mapsec" data-state="as" class="city-pill"><b>Guwahati</b> · Assam</a>
-      <a href="#mapsec" data-state="or" class="city-pill"><b>Bhubaneswar</b> · Odisha</a>
-      <a href="#mapsec" data-state="ct" class="city-pill"><b>Raipur</b> · Chhattisgarh</a>
-      <a href="#mapsec" data-state="kl" class="city-pill"><b>Thiruvananthapuram</b> · Kerala</a>
-      <a href="#mapsec" data-state="ut" class="city-pill"><b>Dehradun</b> · Uttarakhand</a>
-      <a href="#mapsec" data-state="jh" class="city-pill"><b>Ranchi</b> · Jharkhand</a>
-      <a href="#mapsec" data-state="ap" class="city-pill"><b>Visakhapatnam</b> · Andhra Pradesh</a>
-      <a href="#mapsec" data-state="hp" class="city-pill"><b>Shimla</b> · Himachal Pradesh</a>
-      <a href="#mapsec" data-state="ga" class="city-pill"><b>Panaji</b> · Goa</a>
-      <a href="#mapsec" data-state="br" class="city-pill"><b>Patna</b> · Bihar</a>
-      <a href="#mapsec" data-state="pb" class="city-pill"><b>Chandigarh</b> · Punjab</a>
-      <a href="#mapsec" data-state="hr" class="city-pill"><b>Gurugram</b> · Haryana</a>
-      <a href="#mapsec" data-state="as" class="city-pill"><b>Guwahati</b> · Assam</a>
-      <a href="#mapsec" data-state="or" class="city-pill"><b>Bhubaneswar</b> · Odisha</a>
-      <a href="#mapsec" data-state="ct" class="city-pill"><b>Raipur</b> · Chhattisgarh</a>
-      <a href="#mapsec" data-state="kl" class="city-pill"><b>Thiruvananthapuram</b> · Kerala</a>
-      <a href="#mapsec" data-state="ut" class="city-pill"><b>Dehradun</b> · Uttarakhand</a>
-      <a href="#mapsec" data-state="jh" class="city-pill"><b>Ranchi</b> · Jharkhand</a>
-      <a href="#mapsec" data-state="ap" class="city-pill"><b>Visakhapatnam</b> · Andhra Pradesh</a>
-      <a href="#mapsec" data-state="hp" class="city-pill"><b>Shimla</b> · Himachal Pradesh</a>
-      <a href="#mapsec" data-state="ga" class="city-pill"><b>Panaji</b> · Goa</a>
-    </div>
-  </div>
-</section>
+<section class="mapsec" id="mapsec"><div class="wrap grid">
+  <div><h2>Where we have worked</h2></div>
+  <div><div class="india" id="map-main"></div></div>
+</div></section>
 
-<!-- FULL-WIDTH HIGHLIGHTED FRONT-END APPLY BANNER -->
-<section class="apply-highlight-band">
-  <div class="container">
-    <div class="apply-band-card float-card reveal">
-      <div class="apply-band-copy">
-        <div class="portal-tag"><span class="pulse-gold"></span> CAREERS &amp; INTERNSHIP APPLICATIONS</div>
-        <h2>Become a node in our pan-India research &amp; strategy network.</h2>
-        <p>We hire Research &amp; Data Analysts, Field Research Associates, Digital Researchers, and Interns across political science, data science, statistics, economics, and journalism.</p>
-        <div class="apply-role-chips">
-          <a href="{{ url_for('careers') }}#apply-now" class="role-chip">01 · Research &amp; Data Analysts</a>
-          <a href="{{ url_for('careers') }}#apply-now" class="role-chip">02 · Field Research Associates</a>
-          <a href="{{ url_for('careers') }}#apply-now" class="role-chip">03 · Digital &amp; Social Media Researchers</a>
-          <a href="{{ url_for('careers') }}#apply-now" class="role-chip">04 · Internships</a>
-        </div>
-      </div>
-      <div class="apply-band-action">
-        <a class="btn btn-gold-glow btn-lg-apply" href="{{ url_for('careers') }}#apply-now">Apply Now →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FULL-SCREEN INTERACTIVE INDIA OPERATIONS MAP -->
-<section class="mapsec" id="mapsec">
-  <div class="container map-layout">
-    <div class="map-info reveal">
-      <p class="eyebrow">Pan-India Footprint</p>
-      <h2>Where we have worked</h2>
-      <p class="lead-text">Hover or click any state across India—or tap any floating city node above—to inspect constituency coverage and request a state-specific strategy briefing.</p>
-      <div class="legend">
-        <span><i style="background:#d4a84b"></i> Core Campaign &amp; Research States</span>
-        <span><i style="background:#12408f"></i> Selected / Active Node</span>
-      </div>
-      <div class="state-spotlight" id="state-spotlight">
-        <div class="sp-badge">SELECTED REGION</div>
-        <h3 id="sp-name">Rajasthan (Jaipur HQ)</h3>
-        <p id="sp-desc">Headquarters in Jaipur with deep booth-level ground intelligence, swing-seat analytics, and war-room command execution.</p>
-        <div class="sp-actions">
-          <a id="sp-cta" class="btn btn-sm-gold" href="{{ url_for('contact') }}?region=Rajasthan">Briefing for Rajasthan →</a>
-          <a class="btn btn-sm-blue" href="{{ url_for('careers') }}#apply-now">Apply Now →</a>
-        </div>
-      </div>
-    </div>
-    <div class="map-canvas-card float-card reveal">
-      <div class="india" id="map-main"></div>
-    </div>
-  </div>
-</section>
-
-<!-- SERVICES: Full-Width 3-Column Widescreen Grid -->
+<!-- SERVICES: names only; full descriptions are on the Services page -->
 <section id="services" class="section rule">
   <div class="container">
-    <div class="sec-head-flex reveal">
-      <div>
-        <p class="eyebrow">What we do</p>
-        <h2>Our services</h2>
-      </div>
-      <a class="text-link" href="{{ url_for('services') }}">See all services →</a>
-    </div>
+    <p class="eyebrow reveal">What we do</p>
+    <h2 class="reveal">Our services</h2>
     <ol class="list3 svc-names reveal">
-      <li class="svc-card float-card"><span>01</span><h3><a href="{{ url_for('services') }}#strategy">Political Strategy</a></h3><a class="svc-arrow" href="{{ url_for('services') }}#strategy">Explore discipline →</a></li>
-      <li class="svc-card float-card"><span>02</span><h3><a href="{{ url_for('services') }}#campaign">Campaign Strategy &amp; Management</a></h3><a class="svc-arrow" href="{{ url_for('services') }}#campaign">Explore discipline →</a></li>
-      <li class="svc-card float-card"><span>03</span><h3><a href="{{ url_for('services') }}#policy">Policy Formulation &amp; Evaluation</a></h3><a class="svc-arrow" href="{{ url_for('services') }}#policy">Explore discipline →</a></li>
-      <li class="svc-card float-card"><span>04</span><h3><a href="{{ url_for('services') }}#intelligence">Advanced Surveillance &amp; Counter-Intelligence</a></h3><a class="svc-arrow" href="{{ url_for('services') }}#intelligence">Explore discipline →</a></li>
-      <li class="svc-card float-card"><span>05</span><h3><a href="{{ url_for('services') }}#social">Social Media Management</a></h3><a class="svc-arrow" href="{{ url_for('services') }}#social">Explore discipline →</a></li>
-      <li class="svc-card float-card"><span>06</span><h3><a href="{{ url_for('services') }}#data">Data Sciences and AI Command</a></h3><a class="svc-arrow" href="{{ url_for('services') }}#data">Explore discipline →</a></li>
+      <li><span>01</span><h3><a href="{{ url_for('services') }}#strategy">Political Strategy</a></h3></li>
+      <li><span>02</span><h3><a href="{{ url_for('services') }}#campaign">Campaign Strategy &amp; Management</a></h3></li>
+      <li><span>03</span><h3><a href="{{ url_for('services') }}#policy">Policy Formulation &amp; Evaluation</a></h3></li>
+      <li><span>04</span><h3><a href="{{ url_for('services') }}#intelligence">Advanced Surveillance &amp; Counter-Intelligence</a></h3></li>
+      <li><span>05</span><h3><a href="{{ url_for('services') }}#social">Social Media Management</a></h3></li>
+      <li><span>06</span><h3><a href="{{ url_for('services') }}#data">Data Sciences and AI Command</a></h3></li>
     </ol>
+    <a class="text-link reveal" href="{{ url_for('services') }}">See all services →</a>
   </div>
 </section>
 
-<!-- INSTITUTES: Full-Screen Edge-to-Edge Auto-Scrolling Slider -->
+<!-- INSTITUTES: cards move automatically; names are listed in home-demo.js (INSTITUTES) -->
 <section id="team" class="section rule team">
   <div class="container">
-    <div class="sec-head-flex reveal">
-      <div>
-        <p class="eyebrow">Academic Pedigree</p>
-        <h2>Our Team’s Background</h2>
-      </div>
-      <a class="pill-cta pill-apply" href="{{ url_for('careers') }}#apply-now">Apply Now →</a>
-    </div>
+    <h2 class="reveal">Our Team’s Background</h2>
     <div class="team-slider reveal" id="team-slider" tabindex="0" aria-label="Institutes our team studied at"></div>
   </div>
 </section>
 
-<!-- PRINCIPLES / FULL-WIDTH INTELLIGENCE CONSOLE -->
+<!-- PRINCIPLES -->
 <section class="section rule rd">
   <div class="container">
     <div class="rd-head reveal"><p class="eyebrow">{{ t('home2.71') }}</p><h2>{{ t('home2.72') }}</h2><p class="lead-text">{{ t('home2.73') }}</p></div>
     <div class="rd-box">
       <div class="rd-tabs" role="tablist"><button role="tab" aria-selected="true" data-i="0"><span class="pr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>{{ t('home2.75') }}</span><em></em></button><button role="tab" aria-selected="false" data-i="1"><span class="pr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></span><span>{{ t('home2.77') }}</span><em></em></button><button role="tab" aria-selected="false" data-i="2"><span class="pr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span>{{ t('home2.79') }}</span><em></em></button><button role="tab" aria-selected="false" data-i="3"><span class="pr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M12 15v2"/></svg></span><span>{{ t('home2.81') }}</span><em></em></button></div>
       <div class="rd-screen">
-        <svg class="rd-radar" viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="rdg"><stop offset="0" stop-color="#e8c574" stop-opacity=".6"/><stop offset="1" stop-color="#e8c574" stop-opacity="0"/></radialGradient></defs>
+        <svg class="rd-radar" viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="rdg"><stop offset="0" stop-color="#e8c574" stop-opacity=".55"/><stop offset="1" stop-color="#e8c574" stop-opacity="0"/></radialGradient></defs>
           <circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="62"/><circle cx="100" cy="100" r="32"/><path d="M100 8v184M8 100h184"/>
           <g class="rd-sweep"><path d="M100 100 L100 8 A92 92 0 0 1 165 35 Z" fill="url(#rdg)" stroke="none"/></g>
           <circle class="bl" cx="140" cy="60" r="3.5"/><circle class="bl b2" cx="62" cy="128" r="3.5"/><circle class="bl b3" cx="128" cy="146" r="3.5"/><circle class="bl b4" cx="70" cy="58" r="3.5"/></svg>
@@ -185,20 +70,19 @@
   </div>
 </section>
 
-<!-- FULL-WIDTH CLOSING CTA -->
+<!-- CTA -->
 <section class="section home-cta">
   <div class="container reveal">
     <h2>{{ t('home2.87') }}</h2>
     <p class="cta-sub">{{ t('home2.88') }}</p>
     <p class="cta-body">{{ t('home2.91') }}</p>
     <ul class="cta-grid">
-      <li class="float-card"><span class="cta-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><h3>{{ t('home2.92') }}</h3><p>{{ t('home2.93') }}</p></li>
-      <li class="float-card"><span class="cta-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></span><h3>{{ t('home2.94') }}</h3><p>{{ t('home2.95') }}</p></li>
-      <li class="float-card"><span class="cta-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><h3>{{ t('home2.96') }}</h3><p>{{ t('home2.97') }}</p></li>
+      <li><span class="cta-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><h3>{{ t('home2.92') }}</h3><p>{{ t('home2.93') }}</p></li>
+      <li><span class="cta-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></span><h3>{{ t('home2.94') }}</h3><p>{{ t('home2.95') }}</p></li>
+      <li><span class="cta-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><h3>{{ t('home2.96') }}</h3><p>{{ t('home2.97') }}</p></li>
     </ul>
     <div class="actions">
-      <a class="btn btn-gold-glow" href="{{ url_for('contact') }}"><span>{{ t('home2.89') }}</span> <span aria-hidden="true">→</span></a>
-      <a class="btn btn-royal" href="{{ url_for('careers') }}#apply-now"><span>Apply Now →</span></a>
+      <a class="btn" href="{{ url_for('contact') }}"><span>{{ t('home2.89') }}</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -207,5 +91,5 @@
 {% block scripts %}
   <script src="{{ url_for('static', filename='globe.js') }}" defer></script>
   <script src="{{ url_for('static', filename='home-demo.js') }}" defer></script>
-  <script src="{{ url_for('static', filename='live-hero.js') }}" defer></script>
+  
 {% endblock %}

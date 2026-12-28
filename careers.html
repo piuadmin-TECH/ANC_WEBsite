@@ -1,15 +1,16 @@
 {% extends "base.html" %}
 {% block title %}{{ t('careers.title') }} | {{ site.name }}{% endblock %}
-{% block description %}Careers at AlphaNode Consultancy, Jaipur: we hire research and data analysts, field research associates and digital researchers. Apply online.{% endblock %}
+{% block description %}Careers at AlphaNode Consultancy, Jaipur: we hire research and data analysts, field research associates and digital researchers. Send your CV.{% endblock %}
 {% block content %}
-<section class="hero page-hero dark-command-hero">
+<section class="hero page-hero">
   <canvas class="net" aria-hidden="true"></canvas>
   <div class="container">
-    <div class="tag">● {{ t('careers.tag') }} · We're Hiring</div>
+    <div class="tag">● {{ t('careers.tag') }}</div>
     <h1>{{ t('careers.h1a') }} <span class="grad">{{ t('careers.h1b') }}</span></h1>
     <p>{{ t('careers.lead') }}</p>
     <div class="actions">
-      <a class="btn btn-gold-glow" href="#apply-now">Apply Now ↓</a>
+      <a class="btn" href="mailto:{{ site.careers_email }}?subject=Job%20Application%20-%20AlphaNode%20Consultancy%20LLP">{{ t('careers.send_cv') }}</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/company/alpha-node-consultancy/" target="_blank" rel="noopener">Follow us on LinkedIn</a>
     </div>
   </div>
 </section>
@@ -33,14 +34,7 @@
     <h2 class="reveal">{{ t('careers.roles_h2') }}</h2>
     <div class="cards">
       {% for n in range(1, 4) %}
-      <article class="card float-card reveal">
-        <div class="num">{{ "%02d"|format(n) }}</div>
-        <h3>{{ t('role%d.title' % n) }}</h3>
-        <p>{{ t('role%d.text' % n) }}</p>
-        <div style="margin-top:1.4rem">
-          <a class="pill-cta pill-apply" href="#apply-now" onclick="var s=document.getElementById('role-select');if(s)s.selectedIndex={{ n - 1 }};">Apply Now →</a>
-        </div>
-      </article>
+      <article class="card reveal"><div class="num">{{ "%02d"|format(n) }}</div><h3>{{ t('role%d.title' % n) }}</h3><p>{{ t('role%d.text' % n) }}</p></article>
       {% endfor %}
     </div>
     <p class="muted reveal" style="margin-top:1.6rem">{{ t('careers.interns') }}</p>
@@ -52,7 +46,7 @@
     <p class="eyebrow reveal">{{ t('careers.apply_eyebrow') }}</p>
     <h2 class="reveal">{{ t('careers.apply_h2') }}</h2>
     <div class="strip reveal">
-      <div><b>{{ t('apply1.title') }}</b><span>{{ t('apply1.text') }} <a href="#apply-now">Apply Online</a></span></div>
+      <div><b>{{ t('apply1.title') }}</b><span>{{ t('apply1.text') }} <a href="mailto:{{ site.careers_email }}">{{ site.careers_email }}</a></span></div>
       {% for n in range(2, 5) %}
       <div><b>{{ t('apply%d.title' % n) }}</b><span>{{ t('apply%d.text' % n) }}</span></div>
       {% endfor %}
@@ -60,54 +54,11 @@
   </div>
 </section>
 
-<!-- DIRECT ONLINE APPLY NOW FORM -->
-<section id="apply-now" class="section rule apply-sec">
-  <div class="container two-col">
-    <div class="reveal">
-      <p class="eyebrow">Direct Application Portal</p>
-      <h2>Apply Now</h2>
-      <p class="lead-text">Submit your application through the form. Every profile is reviewed directly by our core team in {{ site.city }}.</p>
-      <div class="apply-highlights">
-        <div class="ah-item"><strong>Base Location:</strong> {{ site.city }} + Pan-India Field &amp; Hybrid Roles</div>
-        <div class="ah-item"><strong>Tracks:</strong> Data Analytics, Constituency Field Research &amp; Digital Intelligence</div>
-        <div class="ah-item"><strong>Internships:</strong> Political Science, Statistics, Data Science, Economics &amp; Journalism</div>
-      </div>
-    </div>
-    <form class="form float-card reveal" method="post" action="{{ url_for('apply_now') }}">
-      <label>Full Name *
-        <input type="text" name="name" required maxlength="100" placeholder="Your full name" value="{{ form.get('name', '') }}">
-      </label>
-      <div class="form-row-2">
-        <label>Email Address *
-          <input type="email" name="email" required maxlength="150" placeholder="you@example.com" value="{{ form.get('email', '') }}">
-        </label>
-        <label>Phone / WhatsApp
-          <input type="tel" name="phone" maxlength="30" placeholder="+91 98XXX XXXXX" value="{{ form.get('phone', '') }}">
-        </label>
-      </div>
-      <div class="form-row-2">
-        <label>Role / Track *
-          <select name="role" id="role-select">
-            <option value="Research & Data Analysts">{{ t('role1.title') }}</option>
-            <option value="Field Research Associates">{{ t('role2.title') }}</option>
-            <option value="Digital & Social Media Researchers">{{ t('role3.title') }}</option>
-            <option value="Research / Data Science Internship">Internship Programme</option>
-          </select>
-        </label>
-        <label>Current City / State
-          <input type="text" name="location" maxlength="100" placeholder="e.g. Jaipur, Delhi, Mumbai" value="{{ form.get('location', '') }}">
-        </label>
-      </div>
-      <label>CV / Resume or Portfolio Link (Google Drive / Cloud Link)
-        <input type="url" name="portfolio" maxlength="300" placeholder="https://drive.google.com/..." value="{{ form.get('portfolio', '') }}">
-      </label>
-      <label>About Your Background &amp; Interest *
-        <textarea name="message" rows="4" required maxlength="4000" placeholder="Briefly share your background, analytical/field experience, and availability...">{{ form.get('message', '') }}</textarea>
-      </label>
-      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <p class="small muted">{{ t('contact.consent_pre') }} <a href="{{ url_for('privacy') }}">{{ t('contact.consent_link') }}</a>{{ t('contact.consent_post') }}</p>
-      <button class="btn btn-gold-glow" type="submit">Apply Now →</button>
-    </form>
+<section class="section cta">
+  <div class="container reveal">
+    <h2>{{ t('careers.cta_h2') }}</h2>
+    <p>{{ t('careers.cta_p', email=site.careers_email) }}</p>
+    <a class="btn" href="mailto:{{ site.careers_email }}?subject=Job%20Application%20-%20AlphaNode%20Consultancy%20LLP">{{ t('careers.send_cv') }}</a>
   </div>
 </section>
 {% endblock %}

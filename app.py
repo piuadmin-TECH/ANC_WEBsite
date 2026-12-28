@@ -1,9 +1,9 @@
 """
 AlphaNode Consultancy LLP - company website
 ---------------------------------------
-A Flask web app. To change the firm's details (email, address, etc.)
+A small Flask web app. To change the firm's details (email, address, etc.)
 edit the SITE dictionary below - every page reads from it.
-Page wording in English lives in translations.py and translations_new.py.
+Page wording in English and Hindi lives in translations.py.
 
 Run locally:   python app.py        then open http://127.0.0.1:5000
 Deploy on Vercel Hobby (primary):  connect this repo in the Vercel dashboard
@@ -12,14 +12,8 @@ Optional local prod-style:         gunicorn app:app
 
 import os
 import smtplib
-from datetime import date, datetime
+from datetime import date
 from email.message import EmailMessage
-
-try:
-    from dotenv import load_dotenv
-    load_dotenv()
-except ImportError:
-    pass
 
 from flask import Flask, render_template, request, redirect, url_for, flash, send_from_directory, abort, Response
 
@@ -27,20 +21,18 @@ from translations import DEFAULT_LANGUAGE, TEXT
 from translations_new import NEW_EN
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+# CSS/JS/images live under public/static so Vercel serves them from the CDN.
+# Locally, Flask still serves the same /static/... URLs from this folder.
 STATIC_DIR = os.path.join(BASE_DIR, "public", "static")
 
+# Pages (.html) stay next to app.py (Jinja templates). Only PUBLIC_FILES are
+# downloadable via the /static route when Flask serves them locally.
 app = Flask(__name__, template_folder=BASE_DIR, static_folder=None)
 
-PUBLIC_FILES = {
-    "style.css", "hero.css", "home.css", "home-demo.css",
-    "home-demo.js", "network.js", "globe.js",
-    "favicon-96.png", "favicon-192.png", "logo-square.png", "mark.png",
-    "og-banner.png", "og-services.png", "og-about.png", "og-careers.png",
-    "hero-1.mp4", "hero-2.mp4", "hero-1.webm", "hero-2.webm",
-    "hero-1.jpg", "hero-2.jpg",
-    "ai-hero-1.jpg", "ai-hero-2.jpg", "ai-command.jpg",
-    "live-hero.css", "live-hero.js",
-}
+PUBLIC_FILES = {"style.css", "hero.css", "home.css", "home-demo.css", "home-demo.js", "network.js", "globe.js",
+                "favicon-96.png", "favicon-192.png", "logo-square.png", "mark.png", "og-banner.png", "og-services.png", "og-about.png", "og-careers.png",
+                "hero-1.mp4", "hero-2.mp4", "hero-1.webm", "hero-2.webm", "hero-1.jpg", "hero-2.jpg"}
+# Institute logos shown under "Our Team's Background" on the home page.
 PUBLIC_FILES |= {"institutes/%s.png" % n for n in (
     "iitd", "iitm", "iitr", "iitbhu", "nlud", "iimc-cal", "iima", "du", "tiss", "jnu", "iimc-mc",
     "gtu", "pu", "uor", "iitj", "mnit")}
@@ -51,8 +43,8 @@ def static_files(filename):
     if filename not in PUBLIC_FILES:
         abort(404)
     return send_from_directory(STATIC_DIR, filename, max_age=3600)
-
-
+# Secret key protects form submissions. Set SECRET_KEY on your host;
+# the fallback is only for running on your own computer.
 app.secret_key = os.environ.get("SECRET_KEY", "dev-only-change-me")
 
 # ---------------------------------------------------------------------------
@@ -72,20 +64,25 @@ SITE = {
     ],
     "city": "Jaipur, Rajasthan",
     "legal_name": "AlphaNode Consultancy LLP",
+    "careers_email": "hr@alphanc.in",
     "grievance_officer": "Ishaan Agarwal",
-    "grievance_email": "admin@alphanc.in",                            # data deletion + complaints
+    "grievance_email": "admin@alphanc.in",                        # data deletion + complaints
     "policy_effective_date": "18 December 2026",
     "domain": "alphanc.in",
     "url": "https://www.alphanc.in",                                  # main address: sitemap, robots.txt, canonical links
-    "google_tag": "G-011X9BF2GE",                                     # Google Analytics Measurement ID
+    "google_tag": "G-011X9BF2GE",                                     # Google Analytics Measurement ID (public, not a secret)
+    "linkedin": "https://www.linkedin.com/company/alpha-node-consultancy/",
 }
 
 # Wording for the home page lives in translations_new.py
 TEXT["en"].update(NEW_EN)
 
+# Service titles and descriptions are in translations.py (service1 ... service3)
 SERVICES = ["service1", "service2", "service3"]
 
-
+# ---------------------------------------------------------------------------
+# Wording (English only)
+# ---------------------------------------------------------------------------
 def t(key, **values):
     """Return the text for `key` from translations.py."""
     text = TEXT[DEFAULT_LANGUAGE].get(key, key)
@@ -118,7 +115,7 @@ def services():
 
 @app.route("/careers")
 def careers():
-    return render_template("careers.html", form={})
+    return render_template("careers.html")
 
 
 @app.route("/privacy-policy")
@@ -136,7 +133,9 @@ def terms():
     return render_template("terms.html")
 
 
-ASSET_VERSION = (os.environ.get("VERCEL_GIT_COMMIT_SHA") or "v6live")[:8]
+# Stylesheets and scripts get "?v=<release>" so browsers can keep them
+# cached for a long time yet still pick up changes after each release.
+ASSET_VERSION = (os.environ.get("VERCEL_GIT_COMMIT_SHA") or "dev")[:8]
 
 
 @app.url_defaults
@@ -147,6 +146,7 @@ def static_asset_version(endpoint, values):
 
 @app.before_request
 def drop_trailing_slash():
+    # /about/ -> /about (keeps one address per page)
     path = request.path
     if path != "/" and path.endswith("/"):
         target = path.rstrip("/") or "/"
@@ -159,11 +159,8 @@ def contact():
     if request.method == "POST":
         name = request.form.get("name", "").strip()
         email = request.form.get("email", "").strip()
-        phone = request.form.get("phone", "").strip()
-        inquiry_type = request.form.get("inquiry_type", "Strategy Briefing").strip()
-        state_city = request.form.get("state_city", "").strip()
         message = request.form.get("message", "").strip()
-
+        # Simple spam trap: real people leave this hidden field empty
         if request.form.get("website"):
             return redirect(url_for("contact"))
 
@@ -171,98 +168,47 @@ def contact():
             flash(t("contact.invalid"), "error")
             return render_template("contact.html", form=request.form), 400
 
-        extra_lines = []
-        if inquiry_type:
-            extra_lines.append(f"Enquiry Type: {inquiry_type}")
-        if phone:
-            extra_lines.append(f"Phone: {phone}")
-        if state_city:
-            extra_lines.append(f"Constituency / State / City: {state_city}")
-        full_body = ("\n".join(extra_lines) + "\n\n" + message).strip()
-
-        recipient = os.environ.get("CONTACT_TO", SITE["contact_email"])
-        status = send_contact_email(name, email, full_body, subject_prefix=inquiry_type or "Website enquiry", to_addr=recipient)
-        if status == "sent":
+        if send_contact_email(name, email, message):
             flash(t("contact.sent"), "success")
-        elif status == "logged_local":
-            flash("Thank you - your message was saved locally (local_submissions.log). Add SMTP credentials in .env to enable live email delivery.", "success")
         else:
             flash(t("contact.failed", email=SITE["contact_email"]), "error")
         return redirect(url_for("contact"))
 
-    prefill = {
-        "state_city": request.args.get("region", ""),
-        "inquiry_type": request.args.get("type", "Strategy Briefing"),
-    }
-    return render_template("contact.html", form=prefill)
-
-
-@app.route("/apply", methods=["POST"])
-def apply_now():
-    """Handles the Apply Now online application form on the Careers page."""
-    name = request.form.get("name", "").strip()
-    email = request.form.get("email", "").strip()
-    phone = request.form.get("phone", "").strip()
-    role = request.form.get("role", "Research & Data Analysts").strip()
-    location = request.form.get("location", "").strip()
-    portfolio = request.form.get("portfolio", "").strip()
-    message = request.form.get("message", "").strip()
-
-    if request.form.get("website"):
-        return redirect(url_for("careers"))
-
-    if not name or "@" not in email or not message:
-        flash(t("contact.invalid"), "error")
-        return render_template("careers.html", form=request.form), 400
-
-    details = (
-        f"Role Applied For: {role}\n"
-        f"Phone: {phone or 'Not provided'}\n"
-        f"Current City / State: {location or 'Not provided'}\n"
-        f"CV / Portfolio Link: {portfolio or 'Not provided'}\n\n"
-        f"Applicant Note:\n{message}"
-    )
-    recipient = os.environ.get("CONTACT_TO", SITE["contact_email"])
-    status = send_contact_email(
-        name, email, details,
-        subject_prefix=f"Application ({role})",
-        to_addr=recipient,
-    )
-    if status == "sent":
-        flash("Application submitted! Our team will review your profile and get in touch.", "success")
-    elif status == "logged_local":
-        flash("Application recorded locally (local_submissions.log)! Configure SMTP in .env for live email delivery.", "success")
-    else:
-        flash(t("contact.failed", email=SITE["contact_email"]), "error")
-    return redirect(url_for("careers") + "#apply-now")
+    return render_template("contact.html", form={})
 
 
 @app.route("/ai-lab")
 @app.route("/rajasthan-map")
 def removed_pages():
+    """The AI Lab and Rajasthan map pages were taken down (Dec 2026); old links go to the home page."""
     return redirect(url_for("home"), code=301)
 
 
 @app.route("/healthz")
 def healthz():
+    """Used by the hosting service to check the site is running."""
     return "ok"
 
 
 @app.route("/favicon.ico")
 @app.route("/apple-touch-icon.png")
 def root_icons():
+    """Site icons at the addresses browsers and Google look for first.
+    On Vercel these files are served straight from public/."""
     return send_from_directory(os.path.join(BASE_DIR, "public"), request.path.lstrip("/"), max_age=86400)
 
 
 @app.route("/robots.txt")
 def robots_txt():
+    """Tells search engines they may index the site and where the sitemap is."""
     text = "User-agent: *\nAllow: /\nDisallow: /healthz\n\nSitemap: " + SITE["url"] + "/sitemap.xml\n"
     return Response(text, mimetype="text/plain")
 
 
 @app.route("/sitemap.xml")
 def sitemap_xml():
-    base = SITE["url"]
+    """Lists the public pages for search engines. Always uses the main address in SITE["url"]."""
+    base = SITE["url"]  # always the main address, whichever address the visitor used
     paths = ["/", "/about", "/services", "/careers", "/contact",
              "/privacy-policy", "/terms", "/data-deletion"]
     items = "".join("  <url><loc>%s%s</loc></url>\n" % (base, p) for p in paths)
@@ -276,43 +222,27 @@ def not_found(_e):
     return render_template("404.html"), 404
 
 
-def log_submission_locally(subject, name, sender_email, to_addr, message):
-    try:
-        log_path = os.path.join(BASE_DIR, "local_submissions.log")
-        stamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-        entry = (
-            f"=== [{stamp}] {subject} ===\n"
-            f"To: {to_addr}\nFrom: {name} <{sender_email}>\n"
-            f"{message}\n{'=' * 48}\n\n"
-        )
-        with open(log_path, "a", encoding="utf-8") as lf:
-            lf.write(entry)
-        return True
-    except OSError:
+# ---------------------------------------------------------------------------
+# Email sending for the contact form
+# Set these on your host: SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD
+# (Google Workspace / Gmail: smtp.gmail.com, port 465, use an App Password)
+# ---------------------------------------------------------------------------
+def send_contact_email(name, sender_email, message):
+    host = os.environ.get("SMTP_HOST")
+    user = os.environ.get("SMTP_USER")
+    password = os.environ.get("SMTP_PASSWORD")
+    port = int(os.environ.get("SMTP_PORT", "465"))
+
+    if not (host and user and password):
+        # Email not configured yet - log it so nothing is silently lost
+        app.logger.warning("Contact form (email not configured): %s <%s>: %s",
+                           name, sender_email, message)
         return False
 
-
-def send_contact_email(name, sender_email, message, subject_prefix="Website enquiry", to_addr=None):
-    host = os.environ.get("SMTP_HOST", "").strip()
-    user = os.environ.get("SMTP_USER", "").strip()
-    password = os.environ.get("SMTP_PASSWORD", "").strip()
-    port = int(os.environ.get("SMTP_PORT", "465"))
-    destination = to_addr or os.environ.get("CONTACT_TO", SITE["contact_email"])
-    subject = f"{subject_prefix} from {name}"
-
-    placeholder_creds = user in ("", "your-email@alphanc.in") or password in ("", "your-16-char-app-password")
-    if not (host and user and password) or placeholder_creds:
-        app.logger.warning("Form submission (SMTP not configured): %s <%s> -> %s: %s",
-                           name, sender_email, destination, message)
-        is_serverless = bool(os.environ.get("VERCEL"))
-        if not is_serverless and log_submission_locally(subject, name, sender_email, destination, message):
-            return "logged_local"
-        return "failed"
-
     msg = EmailMessage()
-    msg["Subject"] = subject
+    msg["Subject"] = f"Website enquiry from {name}"
     msg["From"] = user
-    msg["To"] = destination
+    msg["To"] = os.environ.get("CONTACT_TO", "contact@alphanc.in")
     msg["Reply-To"] = sender_email
     msg.set_content(f"Name: {name}\nEmail: {sender_email}\n\n{message}")
 
@@ -326,11 +256,10 @@ def send_contact_email(name, sender_email, message, subject_prefix="Website enqu
                 server.starttls()
                 server.login(user, password)
                 server.send_message(msg)
-        log_submission_locally(subject, name, sender_email, destination, message)
-        return "sent"
+        return True
     except Exception:
-        app.logger.exception("Failed to send email via SMTP")
-        return "failed"
+        app.logger.exception("Failed to send contact email")
+        return False
 
 
 if __name__ == "__main__":
