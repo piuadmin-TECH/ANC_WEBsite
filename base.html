@@ -40,7 +40,7 @@
        "email": site.contact_email, "telephone": site.phone,
        "address": {"@type": "PostalAddress", "streetAddress": "Sudarshanpura, Bais Godam", "addressLocality": "Jaipur",
                    "addressRegion": "Rajasthan", "postalCode": "302006", "addressCountry": "IN"},
-       "areaServed": "IN", "sameAs": [site.linkedin]}
+       "areaServed": "IN"}
     ]
   } | tojson }}
   </script>
@@ -55,7 +55,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  {% set fonts_url = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@800&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@500&display=swap" %}
+  {% set fonts_url = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@800&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@500&display=swap" %}
   <link rel="preload" as="style" href="{{ fonts_url }}">
   <link rel="stylesheet" href="{{ fonts_url }}" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="{{ fonts_url }}"></noscript>
@@ -68,19 +68,22 @@
   {% set page = request.endpoint %}
   <header class="site-header">
     <div class="container nav">
-      <a class="brand" href="{{ url_for('home') }}">
+      <a class="brand float-link" href="{{ url_for('home') }}">
         <img src="{{ url_for('static', filename='mark.png') }}" alt="" width="240" height="226">
         <span class="sr-only">{{ site.name }}</span><span class="brand-text" aria-hidden="true"><b>ALPHA</b><b class="k">NODE</b><small aria-hidden="true">{% for ch in "CONSULTANCY LLP" %}<i{% if ch == " " %} class="gap"{% endif %}>{{ ch }}</i>{% endfor %}</small></span>
       </a>
-      
+
       <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open menu">
       <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span></label>
-      <nav class="nav-links">
-        <a href="{{ url_for('home') }}" class="{{ 'active' if page == 'home' }}">{{ t('nav.home') }}</a>
-        <a href="{{ url_for('about') }}" class="{{ 'active' if page == 'about' }}">{{ t('nav.about') }}</a>
-        <a href="{{ url_for('services') }}" class="{{ 'active' if page == 'services' }}">{{ t('nav.services') }}</a>
-        <a href="{{ url_for('careers') }}" class="{{ 'active' if page == 'careers' }}">{{ t('nav.careers') }}</a>
-        <a class="btn" href="{{ url_for('contact') }}">{{ t('nav.contact') }}</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="{{ url_for('home') }}" class="nav-item {{ 'active' if page == 'home' }}">{{ t('nav.home') }}</a>
+        <a href="{{ url_for('about') }}" class="nav-item {{ 'active' if page == 'about' }}">{{ t('nav.about') }}</a>
+        <a href="{{ url_for('services') }}" class="nav-item {{ 'active' if page == 'services' }}">{{ t('nav.services') }}</a>
+        <a href="{{ url_for('careers') }}" class="nav-item {{ 'active' if page == 'careers' }}">{{ t('nav.careers') }}</a>
+        <div class="nav-cta-cluster">
+          <a class="pill-cta pill-apply" href="{{ url_for('careers') }}#apply-now" title="Apply for Roles &amp; Internships">Apply Now</a>
+          <a class="btn btn-nav-contact" href="{{ url_for('contact') }}">{{ t('nav.contact') }}</a>
+        </div>
       </nav>
     </div>
   </header>
@@ -96,11 +99,24 @@
     {% block content %}{% endblock %}
   </main>
 
+  <!-- Floating Quick-Action Apply Button -->
+  <aside class="floating-dock" aria-label="Apply Action">
+    <a class="dock-btn dock-apply" href="{{ url_for('careers') }}#apply-now">
+      <span class="dock-dot"></span><span>Apply Now →</span>
+    </a>
+  </aside>
+
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
-        <div class="footer-brand">ALPHA<span>NODE</span></div>
+        <div class="footer-brand-row">
+          <img src="{{ url_for('static', filename='mark.png') }}" alt="" width="44" height="41">
+          <div class="footer-brand">ALPHA<span>NODE</span></div>
+        </div>
         <p>{{ t('site.tagline') }}.<br>{{ t('footer.based', city=t('site.city')) }}</p>
+        <div class="footer-quick-pills">
+          <a href="{{ url_for('careers') }}#apply-now">Apply Now →</a>
+        </div>
       </div>
       <div>
         <h2>{{ t('footer.office') }}</h2>

@@ -1,0 +1,26 @@
+/* Home hero exactly as on the live site (GitHub main): cream background,
+   two Rajasthani video clips that play one after the other, turning globe on the right. */
+.dz .home-hero.live-hero{--h-bg:#f4ecdc;--h-head:#15120c;--h-text:#5c5446;background:var(--h-bg);color:var(--h-text);min-height:calc(100vh - 84px);max-height:900px;padding:72px 0;border-bottom:0;position:relative;overflow:hidden;display:flex;align-items:center}
+.dz .live-hero .hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:none}
+.dz .live-hero .hero-bg .sc{position:absolute;inset:0;opacity:0;animation:liveSwap1 8s infinite;transition:none}
+.dz .live-hero .hero-bg .sc2{animation-name:liveSwap2}
+.dz .live-hero .hero-bg::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(to bottom,rgba(251,248,241,0) 72%,#fbf8f1 100%),linear-gradient(90deg,#fbf8f1 18%,rgba(251,248,241,.6) 60%,rgba(251,248,241,.25))}
+@keyframes liveSwap1{0%,45%{opacity:1}55%,95%{opacity:0}100%{opacity:1}}
+@keyframes liveSwap2{0%,45%{opacity:0}55%,95%{opacity:1}100%{opacity:0}}
+.dz .live-hero .hero-bg.seq .sc{animation:none;transition:opacity .7s ease}
+.dz .live-hero .hero-bg.seq .sc.on{opacity:1}
+.dz .live-hero .container{position:relative;z-index:3;width:100%;max-width:none;margin:0;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.dz .live-hero .hero-copy{max-width:730px;min-width:0;position:relative;z-index:3}
+.dz .live-hero h1{font-size:clamp(2.4rem,4.6vw,4rem);letter-spacing:-.025em;line-height:1.05;color:var(--h-head);background:none;-webkit-background-clip:border-box;background-clip:border-box;animation:none;text-shadow:none;max-width:none}
+.dz .live-hero h1 .grad{color:#b8892f;background:none;-webkit-background-clip:border-box;background-clip:border-box}
+.dz .live-hero .hero-lead{color:var(--h-text);font-size:1.12rem;max-width:520px;margin:1.4rem 0 0;line-height:1.65}
+.dz .live-hero .actions{margin-top:2.4rem;display:flex;flex-wrap:wrap;gap:.8rem}
+.dz .live-hero .btn{display:inline-block;background:#c99b3f;border:1px solid #c99b3f;color:#15120c;padding:.85rem 1.6rem;border-radius:999px;font-weight:600;text-decoration:none;box-shadow:none}
+.dz .live-hero .btn-ghost{background:transparent;border-color:rgba(21,18,12,.28);color:#15120c}
+.dz .live-hero .btn-ghost:hover{border-color:#d4a84b}
+.dz .live-hero .globe-wrap{--g:clamp(560px,62vw,980px);position:absolute;z-index:1;width:var(--g);height:var(--g);top:50%;right:calc(var(--g)/-2);transform:translateY(calc(-50% + var(--py,0px)));pointer-events:none}
+.dz .live-hero .globe-wrap canvas{position:static;display:block;width:100%;height:100%}
+@media (min-width:900px){.dz .live-hero h1{white-space:nowrap}}
+@media (max-width:960px){.dz .home-hero.live-hero{min-height:0;max-height:none;padding:64px 0 300px}.dz .live-hero .globe-wrap{--g:560px;top:auto;bottom:-280px;right:calc(var(--g)/-2 + 40px);transform:none}}
+@media (max-width:700px){.dz .home-hero.live-hero{padding:40px 0 230px}.dz .live-hero h1{font-size:2.35rem;line-height:1.08}.dz .live-hero h1 .grad{white-space:nowrap}.dz .live-hero .hero-lead{font-size:1rem;line-height:1.6;margin-top:1rem}.dz .live-hero .actions{flex-direction:column;gap:.7rem;margin-top:1.6rem}.dz .live-hero .actions .btn{width:100%;text-align:center;margin:0}.dz .live-hero .globe-wrap{--g:420px;transform:none;left:50%;right:auto;margin-left:calc(var(--g)/-2);top:auto;bottom:calc(var(--g)/-2 + 10px)}.dz .live-hero .hero-bg::after{background:linear-gradient(to bottom,rgba(251,248,241,.55),rgba(251,248,241,.8) 60%,#fbf8f1)}}
+@media (prefers-reduced-motion:reduce){.dz .live-hero .hero-bg .sc{animation:none}.dz .live-hero .hero-bg .sc1{opacity:1}}

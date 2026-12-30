@@ -2,31 +2,61 @@
 {% block title %}{{ t('contact.title') }} | {{ site.name }}{% endblock %}
 {% block description %}Contact AlphaNode Consultancy LLP in Jaipur for a confidential strategy briefing. Call +91 93588 69445 or email contact@alphanc.in.{% endblock %}
 {% block content %}
+<section class="hero page-hero dark-command-hero">
+  <canvas class="net" aria-hidden="true"></canvas>
+  <div class="container">
+    <div class="tag">● Confidential Executive Desk · {{ site.city }}</div>
+    <h1>{{ t('contact.h1') }}</h1>
+    <p>{{ t('contact.lead') }}</p>
+  </div>
+</section>
+
 <section class="page">
   <div class="container two-col">
-    <div>
+    <div class="reveal">
       <p class="eyebrow">{{ t('contact.eyebrow') }}</p>
-      <h1>{{ t('contact.h1') }}</h1>
-      <p class="lead-text">{{ t('contact.lead') }}</p>
+      <h2>Direct Channels &amp; Headquarters</h2>
+      <p class="lead-text">Enquiries go directly to AlphaNode’s core leadership team and are handled in strict confidence.</p>
       <dl class="contact-list">
         <dt>{{ t('contact.email') }}</dt><dd><a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></dd>
         <dt>{{ t('contact.phone') }}</dt><dd><a href="tel:{{ site.phone_link }}">{{ site.phone }}</a></dd>
         <dt>{{ t('contact.office') }}</dt><dd>{% for line in site.address_lines %}{{ line }}<br>{% endfor %}</dd>
       </dl>
+      <div class="actions">
+        <a class="btn btn-royal" href="{{ url_for('careers') }}#apply-now">Apply Now →</a>
+      </div>
     </div>
-    <form class="form" method="post" action="{{ url_for('contact') }}">
-      <label>{{ t('contact.name') }}
-        <input type="text" name="name" required maxlength="100" value="{{ form.get('name', '') }}">
+    <form class="form float-card reveal" method="post" action="{{ url_for('contact') }}">
+      <div class="form-row-2">
+        <label>{{ t('contact.name') }} *
+          <input type="text" name="name" required maxlength="100" value="{{ form.get('name', '') }}">
+        </label>
+        <label>{{ t('contact.email') }} *
+          <input type="email" name="email" required maxlength="150" value="{{ form.get('email', '') }}">
+        </label>
+      </div>
+      <div class="form-row-2">
+        <label>Enquiry Option
+          <select name="inquiry_type">
+            {% set sel_type = form.get('inquiry_type', 'Strategy Briefing') %}
+            {% for opt in ['Strategy Briefing', 'Campaign Strategy & Management', 'Political Strategy', 'Policy Evaluation', 'Counter-Intelligence', 'Social Media Management', 'Data Sciences & AI Command', 'General Enquiry'] %}
+            <option value="{{ opt }}" {% if sel_type == opt %}selected{% endif %}>{{ opt }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>State / City / Constituency
+          <input type="text" name="state_city" maxlength="120" placeholder="e.g. Jaipur, Rajasthan" value="{{ form.get('state_city', '') }}">
+        </label>
+      </div>
+      <label>Phone (Optional)
+        <input type="tel" name="phone" maxlength="30" placeholder="+91 ..." value="{{ form.get('phone', '') }}">
       </label>
-      <label>{{ t('contact.email') }}
-        <input type="email" name="email" required maxlength="150" value="{{ form.get('email', '') }}">
-      </label>
-      <label>{{ t('contact.message') }}
-        <textarea name="message" rows="6" required maxlength="5000">{{ form.get('message', '') }}</textarea>
+      <label>{{ t('contact.message') }} *
+        <textarea name="message" rows="5" required maxlength="5000">{{ form.get('message', '') }}</textarea>
       </label>
       <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="small muted">{{ t('contact.consent_pre') }} <a href="{{ url_for('privacy') }}">{{ t('contact.consent_link') }}</a>{{ t('contact.consent_post') }}</p>
-      <button class="btn" type="submit">{{ t('contact.send') }}</button>
+      <button class="btn btn-gold-glow" type="submit">{{ t('contact.send') }} →</button>
     </form>
   </div>
 </section>

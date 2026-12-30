@@ -2,23 +2,32 @@
 {% block title %}{{ t('about.title') }} | {{ site.name }}{% endblock %}
 {% block description %}Meet AlphaNode Consultancy, a Jaipur-based political research team combining field surveys, electoral data and analysts who know Indian politics.{% endblock %}
 {% block content %}
-<section class="hero page-hero">
+<section class="hero page-hero dark-command-hero">
   <canvas class="net" aria-hidden="true"></canvas>
   <div class="container">
+    <div class="tag">● {{ site.city }} · Pan-India Network</div>
     <h1>{{ t('about.h1a') }} <span class="grad">{{ t('about.h1b') }}</span></h1>
     <p>{{ t('about.lead', city=t('site.city')) }}</p>
+    <div class="actions">
+      <a class="btn btn-gold-glow" href="{{ url_for('contact') }}">{{ t('about.cta_btn') }} →</a>
+      <a class="btn btn-royal" href="{{ url_for('careers') }}#apply-now">Apply Now →</a>
+    </div>
   </div>
 </section>
 
 <section class="section">
-  <div class="container two-col">
+  <div class="container two-col align-center">
     <div class="reveal">
       <p class="eyebrow">{{ t('about.who_eyebrow') }}</p>
       <h2>{{ t('about.who_h2') }}</h2>
-    </div>
-    <div class="reveal">
       <p class="lead-text">{{ t('about.p1', name=site.name) }}</p>
       <p class="lead-text">{{ t('about.p2') }}</p>
+    </div>
+    <div class="reveal">
+      <figure class="visual-showcase float-card">
+        <img src="{{ url_for('static', filename='ai-command.jpg') }}" alt="AlphaNode connected constituency node network visualization" loading="lazy">
+        <figcaption>Every voter, booth, and constituency signal connected into one verified command view.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -29,7 +38,7 @@
     <h2 class="reveal">{{ t('about.values_h2') }}</h2>
     <div class="cards">
       {% for n in range(1, 4) %}
-      <article class="card reveal"><div class="num">{{ "%02d"|format(n) }}</div><h3>{{ t('value%d.title' % n) }}</h3><p>{{ t('value%d.text' % n) }}</p></article>
+      <article class="card float-card reveal"><div class="num">{{ "%02d"|format(n) }}</div><h3>{{ t('value%d.title' % n) }}</h3><p>{{ t('value%d.text' % n) }}</p></article>
       {% endfor %}
     </div>
   </div>
@@ -39,7 +48,10 @@
   <div class="container reveal">
     <h2>{{ t('about.cta_h2') }}</h2>
     <p>{{ t('about.cta_p') }}</p>
-    <a class="btn" href="{{ url_for('contact') }}">{{ t('about.cta_btn') }}</a>
+    <div class="actions" style="justify-content:center">
+      <a class="btn btn-gold-glow" href="{{ url_for('contact') }}">{{ t('about.cta_btn') }}</a>
+      <a class="btn btn-royal" href="{{ url_for('careers') }}#apply-now">Apply Now</a>
+    </div>
   </div>
 </section>
 {% endblock %}

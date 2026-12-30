@@ -3,29 +3,38 @@
 {% block description %}Political strategy, campaign management, policy evaluation, counter-intelligence, social media and AI-driven data analytics from AlphaNode, Jaipur.{% endblock %}
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
 <style>
-.svc-list li{display:grid;grid-template-columns:4rem minmax(0,1fr);gap:1rem;padding:2rem 0;scroll-margin-top:120px}
-.svc-list .svc-num{font-family:"Sora",sans-serif;color:var(--hi);letter-spacing:.1em;font-size:.9rem;padding-top:.35rem}
-.svc-list b{font-size:1.35rem}
-.svc-list p{font-size:1.05rem;max-width:760px;margin-top:.6rem}
+.svc-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.8rem;margin-top:1rem}
+.svc-list li{border:1px solid var(--line);border-top:3px solid var(--royal);background:var(--panel);border-radius:18px;padding:2.2rem;scroll-margin-top:110px;display:flex;flex-direction:column;gap:.85rem;box-shadow:0 10px 28px rgba(18,64,143,.06)}
+.svc-list .svc-num{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;background:rgba(18,64,143,.09);font-family:"Sora",sans-serif;color:#12408f;font-weight:700;letter-spacing:.08em;font-size:.9rem;border:1px solid rgba(212,168,75,.45)}
+.svc-list b{font-size:1.34rem;display:block;color:#0b1324;line-height:1.25}
+.svc-list p{font-size:1rem;margin:0;color:var(--muted);line-height:1.7}
+.svc-card-foot{margin-top:auto;padding-top:1.1rem;display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
+@media(max-width:1180px){.svc-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.svc-list{grid-template-columns:1fr}}
 </style>{% endblock %}
 {% block content %}
-<section class="hero page-hero">
+<section class="hero page-hero dark-command-hero">
   <canvas class="net" aria-hidden="true"></canvas>
   <div class="container">
+    <div class="tag">● Six Core Disciplines · One Command View</div>
     <h1>Our <span class="grad">services</span></h1>
     <p>Research, strategy and field work for leaders who want to win, and to govern well.</p>
+    <div class="actions">
+      <a class="btn btn-gold-glow" href="{{ url_for('contact') }}">Request a Strategy Briefing →</a>
+      <a class="btn btn-royal" href="{{ url_for('careers') }}#apply-now">Apply Now →</a>
+    </div>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
     <ol class="plain svc-list">
-      <li id="strategy" class="reveal"><span class="svc-num">01</span><div><b>Political Strategy</b><p>Decisions backed by voter intelligence, not guesswork. We deploy rigorous household-level ground research, caste-and-community equation mapping, and swing-booth analytics to uncover what truly moves your electorate and engineer a clear path to victory.</p></div></li>
-      <li id="campaign" class="reveal"><span class="svc-num">02</span><div><b>Campaign Strategy &amp; Management</b><p>From narrative framing to last-mile booth mobilization, we align ground operations and campaign messaging under one unified command. Live dashboards and daily field audits track campaign performance in real time, keeping every constituency milestone on target.</p></div></li>
-      <li id="policy" class="reveal"><span class="svc-num">03</span><div><b>Policy Formulation &amp; Evaluation</b><p>Great governance is the strongest political capital. We partner with leaders to design actionable manifestos, evaluate flagship schemes on the ground, and align local developmental priorities with enduring voter goodwill.</p></div></li>
-      <li id="intelligence" class="reveal"><span class="svc-num">04</span><div><b>Advanced Surveillance &amp; Counter-Intelligence</b><p>Stay two steps ahead in high-stakes contests with continuous political intelligence, vulnerability audits, and rapid crisis containment. We protect sensitive campaign operations from internal leaks, hostile disinformation attacks, and opposition disruption.</p></div></li>
-      <li id="social" class="reveal"><span class="svc-num">05</span><div><b>Social Media Management</b><p>Own the daily narrative with an always-on digital persuasion engine tailored to every voter segment. We combine viral creative production, real-time sentiment tracking, and grassroots digital amplification to dominate screens and win hearts across your constituency.</p></div></li>
-      <li id="data" class="reveal"><span class="svc-num">06</span><div><b>Data Sciences and AI Command</b><p>One live command centre for every decision. We bring booth results, electoral rolls, field reports and online signals together, then apply forecasting models, voter segmentation and AI-assisted briefings so your team sees where support is moving and where to act next.</p></div></li>
+      <li id="strategy" class="float-card reveal"><span class="svc-num">01</span><div><b>Political Strategy</b><p>Decisions backed by voter intelligence, not guesswork. We deploy rigorous household-level ground research, caste-and-community equation mapping, and swing-booth analytics to uncover what truly moves your electorate and engineer a clear path to victory.</p></div><div class="svc-card-foot"><a class="pill-cta pill-apply" href="{{ url_for('contact') }}?type=Political%20Strategy">Request Briefing →</a></div></li>
+      <li id="campaign" class="float-card reveal"><span class="svc-num">02</span><div><b>Campaign Strategy &amp; Management</b><p>From narrative framing to last-mile booth mobilization, we align ground operations and campaign messaging under one unified command. Live dashboards and daily field audits track campaign performance in real time, keeping every constituency milestone on target.</p></div><div class="svc-card-foot"><a class="pill-cta pill-apply" href="{{ url_for('contact') }}?type=Campaign%20Management">Request Briefing →</a></div></li>
+      <li id="policy" class="float-card reveal"><span class="svc-num">03</span><div><b>Policy Formulation &amp; Evaluation</b><p>Great governance is the strongest political capital. We partner with leaders to design actionable manifestos, evaluate flagship schemes on the ground, and align local developmental priorities with enduring voter goodwill.</p></div><div class="svc-card-foot"><a class="pill-cta pill-apply" href="{{ url_for('contact') }}?type=Policy%20Evaluation">Request Briefing →</a></div></li>
+      <li id="intelligence" class="float-card reveal"><span class="svc-num">04</span><div><b>Advanced Surveillance &amp; Counter-Intelligence</b><p>Stay two steps ahead in high-stakes contests with continuous political intelligence, vulnerability audits, and rapid crisis containment. We protect sensitive campaign operations from internal leaks, hostile disinformation attacks, and opposition disruption.</p></div><div class="svc-card-foot"><a class="pill-cta pill-apply" href="{{ url_for('contact') }}?type=Counter-Intelligence">Request Briefing →</a></div></li>
+      <li id="social" class="float-card reveal"><span class="svc-num">05</span><div><b>Social Media Management</b><p>Own the daily narrative with an always-on digital persuasion engine tailored to every voter segment. We combine viral creative production, real-time sentiment tracking, and grassroots digital amplification to dominate screens and win hearts across your constituency.</p></div><div class="svc-card-foot"><a class="pill-cta pill-apply" href="{{ url_for('contact') }}?type=Social%20Media%20Management">Request Briefing →</a></div></li>
+      <li id="data" class="float-card reveal"><span class="svc-num">06</span><div><b>Data Sciences and AI Command</b><p>One live command centre for every decision. We bring booth results, electoral rolls, field reports and online signals together, then apply forecasting models, voter segmentation and AI-assisted briefings so your team sees where support is moving and where to act next.</p></div><div class="svc-card-foot"><a class="pill-cta pill-apply" href="{{ url_for('contact') }}?type=Data%20Sciences%20%26%20AI%20Command">Request Briefing →</a></div></li>
     </ol>
   </div>
 </section>

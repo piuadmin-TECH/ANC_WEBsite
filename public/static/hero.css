@@ -1,29 +1,22 @@
-/* Animated colour-flow gradient on every page hero headline.
-   Loaded on every page. */
-
-/* White/gold hero: darker gold to teal, readable on a light background */
-.hero h1 {
-  background: linear-gradient(90deg, #8a6418 0%, #b8892f 18%, #14796a 36%, #8a6418 54%, #b8892f 72%, #14796a 90%, #8a6418 100%);
-  background-size: 300% 100%;
+/* Animated Golden-White-Sapphire headline shimmer on page heroes */
+.dark-command-hero h1 {
+  background: linear-gradient(90deg, #ffffff 0%, #f5d78e 25%, #93c5fd 50%, #e8c574 75%, #ffffff 100%);
+  background-size: 250% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: hero-flow 7s linear infinite;
+  animation: hero-flow 8s linear infinite;
 }
-
-/* Highlighted words inherit the headline gradient */
-.hero h1 .grad {
+.dark-command-hero h1 .grad {
   background: none;
   -webkit-background-clip: border-box;
   background-clip: border-box;
   color: inherit;
 }
-
 @keyframes hero-flow {
   from { background-position: 0% 50%; }
-  to { background-position: -300% 50%; }
+  to { background-position: -250% 50%; }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  .hero h1 { animation: none; }
+  .dark-command-hero h1 { animation: none; color: #ffffff; background: none; }
 }
